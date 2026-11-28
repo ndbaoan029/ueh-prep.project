@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>UEH Prep – Cẩm nang Cơ sở vật chất UEH</title>
+<meta name="description" content="UEH Prep: cẩm nang hướng dẫn sử dụng cơ sở vật chất UEH cho tân sinh viên – máy chiếu, thư viện thông minh, đặt phòng học nhóm, gửi xe và tiện ích tại Cơ sở A, B, N.">
+<meta name="theme-color" content="#102E50">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23102E50'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-size='40' font-weight='700' text-anchor='middle' fill='%23F2C94C'%3EU%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script>window.react=window.React;</script>
+<script src="https://cdn.jsdelivr.net/npm/lucide-react@0.383.0/dist/umd/lucide-react.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.24.7/babel.min.js"></script>
+<style>
+:root{
+  --navy:#102E50;--navy-deep:#0B2139;--navy-soft:#E7EEF5;
+  --green:#075B55;--green-deep:#054842;--green-soft:#E5F2F0;
+  --yellow:#F2C94C;--yellow-soft:#FBF6E4;
+  --orange:#EE763C;--orange-soft:#FDEEE6;--orange-ink:#8E3D12;
+  --bg:#F5F6F7;--white:#FFFFFF;
+  --ink:#102E50;--ink-soft:#24384A;--muted:#4A5C6C;
+  --line:#E2E6EA;--line-strong:#CDD3D9;
+  /* Font system (giữ nguyên từ Prompt 1)
+     Display: Playfair Display · Body: Manrope · UI: Be Vietnam Pro */
+  --font-display:"Playfair Display",Georgia,"Times New Roman",serif;
+  --font-heading:"Playfair Display",Georgia,serif;
+  --font-body:"Manrope",system-ui,-apple-system,sans-serif;
+  --font-ui:"Be Vietnam Pro",system-ui,-apple-system,sans-serif;
+  box-sizing:border-box;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+html{background:#FBFCFE}
+/* Nền loang nhẹ: xanh da trời · vàng · trắng (màu nhạt) — cố định theo khung nhìn, nằm sau toàn bộ nội dung */
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(900px 620px at 0% 0%,rgba(150,205,245,.62),transparent 68%),
+    radial-gradient(820px 600px at 100% 12%,rgba(250,224,125,.60),transparent 68%),
+    radial-gradient(900px 680px at 12% 100%,rgba(250,224,125,.50),transparent 68%),
+    radial-gradient(860px 620px at 100% 100%,rgba(150,205,245,.58),transparent 68%),
+    #FBFCFE}
+body{margin:0;background:transparent;color:var(--ink);font-family:var(--font-body);font-weight:400;-webkit-font-smoothing:antialiased;line-height:1.7}
+h1,h2,h3,h4{font-family:var(--font-heading);font-weight:600;color:var(--navy);letter-spacing:-0.01em;line-height:1.25}
+p,li,label,td,th{font-family:var(--font-body)}
+button,input,select,textarea,nav,a,.chip,.badge,.btn,.util-bar{font-family:var(--font-ui)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+::selection{background:var(--yellow);color:var(--navy)}
+.hero-title{font-family:var(--font-display);font-weight:600;font-size:clamp(2rem,4.2vw,3.35rem);line-height:1.18;letter-spacing:-0.015em;color:var(--navy)}
+.num-display{font-family:var(--font-display);font-weight:600}
+.util-bar{background:var(--navy);color:rgba(255,255,255,.9);font-family:var(--font-ui);font-size:12px;font-weight:600;border-bottom:3px solid var(--yellow)}
+.util-bar a,.util-bar button{color:inherit;background:none;border:0;cursor:pointer;font:inherit;padding:8px;white-space:nowrap}
+.util-bar a:hover,.util-bar button:hover{color:var(--yellow)}
+.logo-plate{display:inline-flex;align-items:center;gap:10px;background:#fff;border-radius:10px;padding:6px 10px}
+.brand-ueh{height:36px;width:auto}
+.brand-prep{height:30px;width:auto}
+@media(min-width:768px){.brand-ueh{height:42px}.brand-prep{height:36px}}
+h1.hero-title,h1.font-extrabold,h2.font-extrabold,h3.font-extrabold{font-family:var(--font-heading);font-weight:600}
+.font-bold,.font-semibold,.font-extrabold{font-family:inherit}
+nav button,header button,.btn,button.inline-flex{font-family:var(--font-ui) !important}
+.hero-xl{font-size:clamp(2.3rem,5.2vw,4rem);line-height:1.1;letter-spacing:-0.02em;text-wrap:balance}
+.hero-mark{background:linear-gradient(transparent 68%,rgba(242,201,76,.75) 68%);padding:0 .08em}
+.hero-slide{position:absolute;inset:0;transition:transform .8s cubic-bezier(.65,0,.35,1);will-change:transform}
+.hero-slide.jump{transition:none}
+h1,h2,h3{text-wrap:balance}
+
+/* ===== Typography chuẩn cho trang con (đặt SAU các rule .font-* để luôn thắng) ===== */
+.crumb{font-family:var(--font-ui);font-size:13px;font-weight:500;line-height:1.4}
+.page-h1{font-family:var(--font-display);font-weight:600;font-size:clamp(1.9rem,4vw,3rem);line-height:1.15;letter-spacing:-0.015em;color:var(--navy)}
+.sec-h2{font-family:var(--font-heading);font-weight:600;font-size:clamp(1.35rem,2.4vw,1.85rem);line-height:1.25;color:var(--navy)}
+.card-h3{font-family:var(--font-ui);font-weight:600;font-size:1.0625rem;line-height:1.4;color:var(--navy)}
+.step-h3{font-family:var(--font-heading);font-weight:600;font-size:clamp(1.3rem,2.2vw,1.65rem);line-height:1.3;color:var(--navy)}
+.eyebrow{font-family:var(--font-ui);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--orange)}
+.body-read{font-family:var(--font-body);font-size:1.0625rem;line-height:1.85;color:var(--ink-soft)}
+.body-sm{font-family:var(--font-body);font-size:.9375rem;line-height:1.7;color:var(--muted)}
+.caption{font-family:var(--font-ui);font-size:12px;line-height:1.5;color:var(--muted)}
+.on-dark,.on-dark h1,.on-dark h2{color:#fff}
+
+/* Chuyển trang & loading */
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+/* "backwards" (không phải "both"): sau khi chạy xong không giữ transform → không tạo khung chứa mới cho phần tử position:fixed (modal) */
+.page-fade{animation:fadeUp .35s ease backwards}
+@media(prefers-reduced-motion:reduce){.hero-slide{transition:none}.page-fade{animation:none}.animate-pulse{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<noscript><p style="max-width:32rem;margin:15vh auto;padding:0 1rem;font-family:system-ui,sans-serif;text-align:center;color:#102E50">UEH Prep cần bật JavaScript để hoạt động. Vui lòng bật JavaScript trong trình duyệt rồi tải lại trang.</p></noscript>
+<script type="text/babel">
+const {useState,useMemo,useEffect}=React;
+const L=LucideReact;
+const {Search,MapPin,Bus,ParkingCircle,Library,Users,Projector,Utensils,Coffee,Trees,Clock,CreditCard,AlertTriangle,Wrench,X,ChevronLeft,ChevronRight,ChevronDown,Check,CheckCircle2,MessageCircle,Send,LogIn,Phone,Mail,ArrowRight,Compass,Sparkles,BookOpen}=L;
+
+const CATS={move:'Cơ sở & Di chuyển',study:'Học tập & Thư viện',util:'Tiện ích sinh hoạt'};
+const NAV=[['home','Trang chủ'],['move','Cơ sở & Di chuyển'],['study','Học tập'],['util','Tiện ích'],['faq','Hỏi đáp']];
+const T1='Thẻ sinh viên',T2='App UEH Student';
+const ICON={library:Library,room:Users,device:Projector,parking:ParkingCircle,canteen:Utensils,vending:Coffee,green:Trees,shuttle:Bus,map:MapPin};
+
+/* ---------- Minh họa SVG (giữ nguyên, dùng làm ảnh dự phòng cho từng bước) ---------- */
+const StepScene=({type,stepIdx,total,title})=>{
+  /* Nhãn chỉ ghi số bước; tiêu đề thật lấy từ dữ liệu của bước (một nguồn duy nhất) nên hình minh họa không thể lệch nội dung */
+  const label='Bước '+(stepIdx+1)+(total?' / '+total:'');
+  return(
+  <svg viewBox="0 0 420 190" className="w-full h-auto rounded-2xl border border-slate-200 bg-[#F8FAFC]" role="img" aria-label={'Minh họa '+label.toLowerCase()+(title?': '+title:'')}>
+    <defs><pattern id={'dots-'+type+stepIdx} width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#CBD5E1"/></pattern></defs>
+    <rect width="420" height="190" fill={`url(#dots-${type}${stepIdx})`}/>
+    <rect x="75" y="24" width="270" height="122" rx="12" fill="#fff" stroke="#075B55" strokeWidth="2"/>
+    <rect x="75" y="24" width="270" height="24" rx="10" fill="#075B55"/>
+    <circle cx="91" cy="36" r="3.5" fill="#EE763C"/>
+    <circle cx="102" cy="36" r="3.5" fill="#fff" opacity="0.6"/>
+    <circle cx="113" cy="36" r="3.5" fill="#fff" opacity="0.6"/>
+    {stepIdx===0&&(<g>
+      <rect x="98" y="64" width="96" height="62" rx="6" fill="#E6F2F3"/>
+      <circle cx="146" cy="95" r="16" fill="#075B55"/>
+      <polygon points="142,88 154,95 142,102" fill="#fff"/>
+      <rect x="210" y="68" width="110" height="12" rx="4" fill="#CBD5E1"/>
+      <rect x="210" y="88" width="84" height="10" rx="4" fill="#E2E8F0"/>
+      <rect x="210" y="108" width="64" height="18" rx="6" fill="#EE763C"/>
+    </g>)}
+    {stepIdx===1&&(<g>
+      <rect x="98" y="66" width="104" height="58" rx="6" fill="#102E50" opacity="0.1"/>
+      <rect x="114" y="82" width="72" height="26" rx="4" fill="#102E50"/>
+      <path d="M196 95 L234 95" stroke="#EE763C" strokeWidth="2.5" strokeDasharray="4 3"/>
+      <polygon points="232,90 242,95 232,100" fill="#EE763C"/>
+      <rect x="248" y="66" width="76" height="58" rx="6" fill="#E6F2F3" stroke="#075B55" strokeWidth="1.5"/>
+      <circle cx="286" cy="95" r="12" fill="#075B55"/>
+    </g>)}
+    {stepIdx>=2&&(<g>
+      <circle cx="210" cy="95" r="28" fill="#E6F2F3" stroke="#075B55" strokeWidth="2"/>
+      <path d="M198 95 l8 8 16-16" stroke="#EE763C" strokeWidth="3.5" fill="none" strokeLinecap="round" strokeLinejoin="round"/>
+    </g>)}
+    <rect x="95" y="154" width="230" height="26" rx="13" fill="#0f2a2e"/>
+    <text x="210" y="171" textAnchor="middle" fill="#fff" fontSize="12" fontWeight="600">{label}</text>
+  </svg>);
+};
+
+/* Ô minh họa dự phòng khi hướng dẫn chưa có ảnh thật: mỗi hướng dẫn có icon riêng */
+const ArtTile=({id,cat,className='',size=40})=>{
+  const tone={move:['#E6F2F3','#075B55','#EE763C'],study:['#E7EEF5','#102E50','#075B55'],util:['#FDEEE6','#054842','#EE763C']}[cat]||['#F1F5F9','#075B55','#EE763C'];
+  const Ic=ICON[id]||BookOpen;
+  return(<div className={'relative flex items-center justify-center overflow-hidden '+className} style={{background:tone[0]}} role="img" aria-label="Ảnh minh họa chưa cập nhật">
+    <span className="absolute -right-8 -top-8 w-36 h-36 rounded-full" style={{background:tone[1],opacity:.07}}/>
+    <span className="absolute -left-6 -bottom-10 w-32 h-32 rounded-full" style={{background:tone[2],opacity:.1}}/>
+    <span className="relative w-20 h-20 rounded-2xl bg-white shadow-sm flex items-center justify-center" style={{color:tone[1]}}><Ic size={size}/></span>
+  </div>);
+};
+
+/* ---------- DỮ LIỆU HƯỚNG DẪN (giữ nguyên ID & nội dung) ---------- */
+const G=(id,cat,title,desc,campus,time,need,steps,trouble,device)=>({id,cat,title,desc,campus,time,need,steps,trouble,device});
+const GUIDES=[
+G('device','study','Hướng dẫn dùng thiết bị phòng học (máy chiếu, điều khiển)','Bật máy chiếu, kết nối laptop qua HDMI và chỉnh âm thanh chỉ trong 3 thao tác.',['A','B','N'],'2 phút',['Laptop','Cáp HDMI'],
+ [['Bật nguồn máy chiếu','Dùng remote bấm nút Power màu đỏ hoặc nhấn công tắc trên bảng điều khiển tường, chờ 15 giây để đèn chiếu sáng.'],['Kết nối cáp HDMI với Laptop','Cắm đầu cáp HDMI tại bàn giảng viên vào laptop. Nếu chưa lên hình, nhấn nút Source / Input trên remote để chọn đúng cổng HDMI.'],['Chỉnh khung hình & âm thanh','Dùng phím Volume (+/-) trên remote hoặc bảng điều khiển để chỉnh âm lượng loa phòng học.']],
+ [['Máy chiếu sáng đèn nhưng không lên hình laptop','Nhấn tổ hợp phím Windows + P (trên Windows) hoặc vào System Settings > Displays (trên Mac) và chọn chế độ Duplicate / Mirror.'],['Remote bấm không ăn hoặc hết pin','Kiểm tra công tắc nguồn trực tiếp trên bảng điều khiển gắn tường hoặc liên hệ trực kỹ thuật tầng để đổi pin ngay.']],'Máy chiếu / Remote phòng học'),
+G('library','study','Sử dụng Thư viện Thông minh (Smart Library)','Cách tra cứu đầu sách, quẹt thẻ qua cổng từ và mượn/trả sách tự động.',['A','B','N'],'4 phút',[T1,T2],
+ [['Đăng nhập & Tra cứu trên cổng thư viện','Truy cập smartlib.ueh.edu.vn bằng tài khoản sinh viên UEH, nhập tên sách để lấy mã số kệ (Call Number).'],['Quẹt thẻ qua cổng kiểm soát','Đặt thẻ sinh viên (hoặc mã QR trên App UEH Student) vào đầu đọc tại cổng từ để vào khu vực đọc và kệ sách.'],['Thao tác tại máy mượn/trả tự động','Đặt thẻ sinh viên lên khay nhận diện, sau đó đặt sách vào vùng quét mã vạch và xác nhận hoàn tất trên màn hình cảm ứng.']],
+ [['Quên mang thẻ sinh viên vật lý','Mở App UEH Student, chọn mục Thẻ sinh viên điện tử và đưa mã QR vào đầu đọc tại cổng thư viện.'],['Máy tự động báo lỗi không nhận sách','Kiểm tra xem sách có thuộc diện chỉ đọc tại chỗ (ký hiệu màu đỏ) không, hoặc nhờ thủ thư tại quầy hỗ trợ.']],'Máy mượn sách tự động'),
+G('room','study','Đặt phòng học nhóm & Khu tự học','Giữ chỗ phòng học nhóm (English Zone, Smart Library) trước khi đến trường.',['A','B','N'],'3 phút',[T2],
+ [['Chọn khu vực & Khung giờ trống','Mở App UEH Student hoặc cổng đặt phòng thư viện, lọc theo cơ sở (B hoặc N) và chọn khung giờ còn trống.'],['Nhập thông tin thành viên nhóm','Điền mã số sinh viên trưởng nhóm và số lượng thành viên tham gia (thường tối thiểu 3–4 sinh viên).'],['Check-in đúng giờ quy định','Có mặt trước hoặc sau giờ đặt tối đa 15 phút và xuất trình xác nhận đặt phòng cho nhân viên quản lý.']],
+ [['Quá 15 phút chưa check-in','Hệ thống sẽ tự động hủy lượt đặt để nhường phòng cho nhóm khác. Bạn cần đặt lại khung giờ kế tiếp.'],['Phòng đã đặt nhưng có người ngồi bên trong','Lịch sự xuất trình mã xác nhận đặt phòng trên App hoặc báo quản lý tầng hỗ trợ sắp xếp.']],'Thiết bị phòng học nhóm'),
+G('map','move','Định vị giảng đường & Sơ đồ các cơ sở UEH','Cách đọc ký hiệu mã phòng học (VD: B1.302, N2.401) để không đi nhầm tòa nhà.',['A','B','N'],'2 phút',[T2],
+ [['Đọc đúng ký hiệu mã phòng trên TKB','Chữ cái đầu là Cơ sở (A, B, N), số tiếp theo là Tòa nhà (B1, B2), số sau dấu chấm là Tầng và số phòng (302 = Tầng 3, phòng 02).'],['Kiểm tra địa chỉ cơ sở trước khi đi','Cơ sở A (59C Nguyễn Đình Chiểu, Q.3), Cơ sở B (279 Nguyễn Tri Phương, Q.10), Cơ sở N (Khu chức năng số 15, Bình Chánh).'],['Lưu lộ trình di chuyển','Dùng tab Bản đồ trong App UEH Student để xem sơ đồ vị trí thang máy và cầu nối giữa các tòa nhà.']],
+ [['Lịch học hai ca liên tiếp ở hai cơ sở khác nhau','Kiểm tra kỹ thời khóa biểu đầu kỳ; nếu học tại Cơ sở N cần chủ động đặt vé UEH Shuttle Bus trước.'],['Đứng đợi thang máy quá lâu giờ cao điểm','Với các phòng từ Tầng 1 đến Tầng 3 tại cơ sở B, bạn có thể đi thang bộ ở sảnh giữa để nhanh hơn.']],null),
+G('shuttle','move','Đặt vé & Đi tuyến UEH Shuttle Bus','Quy trình đăng ký và lên xe buýt đưa đón sinh viên giữa nội thành và Cơ sở N.',['A','B','N'],'3 phút',[T1,T2],
+ [['Kiểm tra lịch chạy & Đặt vé trên App','Vào mục Shuttle Bus trên App UEH Student để xem khung giờ xuất bến từ Cơ sở A/B đi Cơ sở N và giữ chỗ trước.'],['Có mặt tại điểm đón trước 10 phút','Đứng đúng vị trí bảng hiệu điểm đón UEH Shuttle Bus, chuẩn bị sẵn mã QR vé hoặc thẻ sinh viên.'],['Quẹt thẻ xác nhận khi lên xe','Xuất trình thẻ sinh viên cho tài xế/nhân viên kiểm tra trước khi ổn định chỗ ngồi.']],
+ [['Hết vé tuyến Shuttle Bus giờ mong muốn','Bạn có thể chuyển sang các tuyến xe buýt công cộng trợ giá đi ngang khu vực Nguyễn Văn Linh (Bình Chánh).'],['Lỡ chuyến xe đã đặt','Báo hủy vé sớm trên App nếu thay đổi kế hoạch để tránh bị khóa tính năng đặt chỗ tạm thời.']],null),
+G('parking','move','Gửi xe tại các cơ sở UEH','Quy định làn xe, cách quẹt thẻ giữ xe và xử lý sự cố mất thẻ.',['A','B','N'],'2 phút',[T1],
+ [['Đi vào đúng cổng & làn dành cho SV','Quan sát biển báo phân làn xe máy sinh viên (tránh đi nhầm làn xe giảng viên hoặc ô tô).'],['Nhận thẻ từ & Xếp xe đúng vạch','Dừng tại barier, nhận thẻ giữ xe từ bảo vệ hoặc máy phát thẻ tự động, dựng xe gọn trong vạch kẻ.'],['Thanh toán & Trả thẻ khi ra cổng','Chuẩn bị sẵn thẻ giữ xe và phí gửi xe theo quy định (hoặc quét thanh toán không tiền mặt nếu bãi hỗ trợ).']],
+ [['Làm mất thẻ giữ xe','Báo ngay cho tổ bảo vệ tại cổng bãi xe, xuất trình Thẻ sinh viên và Giấy đăng ký xe (Cà vẹt) để lập biên bản xác minh.'],['Bãi xe cơ sở B hết chỗ giờ cao điểm','Di chuyển sang bãi gửi xe phụ lân cận theo hướng dẫn của bảo vệ cổng.']],null),
+G('vending','util','Dùng máy bán nước tự động & máy pha cà phê','Thao tác mua nước giải khát và cà phê nhanh bằng mã QR giữa giờ nghỉ.',['B','N'],'2 phút',['Ví điện tử / App Ngân hàng'],
+ [['Chọn mã sản phẩm trên bàn phím','Nhìn mã số dán dưới chai nước/snack (VD: 104) và bấm đúng số đó trên bàn phím của máy.'],['Quét mã QR thanh toán','Chọn hình thức thanh toán QR trên màn hình nhỏ của máy, mở ứng dụng ngân hàng hoặc ví điện tử để quét mã.'],['Nhận sản phẩm ở khay bên dưới','Đợi 3–5 giây để thanh trượt đẩy sản phẩm rơi xuống khay, đẩy nắp khay vào trong để lấy.']],
+ [['Đã trừ tiền nhưng máy không nhả hàng','Chụp ảnh màn hình giao dịch thành công + mã số máy dán trên thân máy, sau đó gửi qua nút “Báo lỗi ngay” bên dưới để được hoàn tiền.'],['Màn hình máy không hiển thị mã QR','Bấm nút Hủy (Cancel) màu đỏ trên bàn phím và thao tác chọn lại mã sản phẩm từ đầu.']],'Máy bán nước / Máy pha cà phê'),
+G('canteen','util','Trải nghiệm Canteen & Khu ăn uống UEH','Cách gọi món, thanh toán không tiền mặt và giữ gìn không gian chung.',['A','B','N'],'2 phút',['Tiền mặt / Ví điện tử'],
+ [['Xem thực đơn & Bảng giá tại quầy','Tham khảo danh sách món ăn, nước uống niêm yết công khai tại từng quầy phục vụ.'],['Thanh toán trực tiếp tại quầy','Hỗ trợ cả tiền mặt lẫn chuyển khoản/quét mã QR nhanh gọn.'],['Tự dọn khay sau khi dùng bữa','Phân loại rác thừa và đặt khay ăn vào khu vực thu dọn quy định trước khi rời bàn.']],
+ [['Quá đông vào khung giờ 11h30 – 12h15','Bạn có thể ghé Canteen sớm hơn 15 phút hoặc sử dụng khu vực bàn ăn mở ở sảnh lân cận.'],['Chuyển khoản nhầm hoặc lỗi mạng','Kiểm tra lại lịch sử giao dịch và xác nhận trực tiếp với nhân viên thu ngân tại quầy.']],null),
+G('green','util','Khám phá Không gian xanh & Khu tự học mở','Tận dụng các khu vực sân vườn, ghế đá và sảnh tự học thoáng mát tại UEH.',['B','N'],'2 phút',['Bình nước cá nhân'],
+ [['Chọn góc học tập phù hợp','Khu vực English Zone, sảnh tầng trệt và công viên nội khu tại Cơ sở B & N được bố trí nhiều bàn ghế và ổ cắm điện.'],['Kết nối Wifi UEH-Student','Chọn mạng Wifi dành cho sinh viên và đăng nhập bằng tài khoản cổng thông tin UEH để truy cập ổn định.'],['Giữ gìn cảnh quan chung','Thu gom rác cá nhân bỏ đúng thùng phân loại và giữ âm lượng vừa phải khi thảo luận nhóm.']],
+ [['Ổ cắm điện tại bàn không có điện','Kiểm tra công tắc tổng gần cột tường hoặc chuyển sang cụm bàn tự học kế bên, đồng thời báo lỗi kỹ thuật nếu cần.'],['Thời tiết thay đổi bất chợt','Di chuyển vào các sảnh tự học có mái che hoặc khu vực hành lang thư viện.']],'Thiết bị khu tự học mở')
+];
+
+/* Bình luận mẫu: phần tử thứ 3 = ID bài hướng dẫn mà bình luận nói tới (null = áp dụng chung cho mọi bài) */
+const COMMENTS=[
+ ['Khánh Linh · K49','Mục hướng dẫn máy chiếu rất sát thực tế, hôm trước nhóm mình thuyết trình ở B1 chỉ mất 30 giây là kết nối xong.','device'],
+ ['Minh Quân · K48','Tân sinh viên nên đọc kỹ bài ký hiệu mã phòng học để khỏi chạy nhầm giữa tòa B1 và B2 nhé.','map'],
+ ['Thu Hà · K49','Giao diện chia từng bước kèm hình minh họa nhìn thoáng và dễ hiểu hơn đọc văn bản dài rất nhiều.',null]];
+
+/* FAQ: giữ nguyên câu hỏi/đáp, bổ sung nhóm chủ đề + hướng dẫn liên quan (chỉ trỏ tới ID có sẵn) */
+const FAQ_TOPICS=[
+ ['card','Thẻ & dịch vụ',CreditCard],
+ ['find','Tìm phòng & cơ sở',MapPin],
+ ['fix','Báo lỗi thiết bị',Wrench],
+ ['about','Về UEH Prep',BookOpen]
+];
+const FAQ=[
+ ['Mình quên mang thẻ sinh viên vật lý thì có vào thư viện hoặc lên xe buýt được không?','Bạn có thể mở App UEH Student và sử dụng tính năng Thẻ sinh viên điện tử (mã QR) tại cổng thư viện. Đối với một số dịch vụ bắt buộc thẻ cứng, hãy xuất trình kèm CCCD hoặc liên hệ nhân viên tại quầy để được hỗ trợ.','card',['library','shuttle']],
+ ['Làm sao biết phòng học của mình nằm ở cơ sở nào và tầng mấy?','Hãy nhìn ký hiệu phòng trên Thời khóa biểu: Chữ cái đầu tiên chỉ Cơ sở (A, B, N), số ngay sau chữ cái là tên tòa nhà (VD: B1), và chữ số đầu tiên sau dấu chấm là số tầng (VD: B1.302 nghĩa là Cơ sở B, tòa B1, tầng 3, phòng 02).','find',['map']],
+ ['Khi phát hiện máy chiếu, máy lạnh hoặc máy bán nước bị hỏng thì báo ở đâu?','Hãy mở bài hướng dẫn của thiết bị đó (ví dụ: máy chiếu, máy bán nước) và bấm nút “Thiết bị này đang hỏng? Báo lỗi ngay” ở cuối bài để mô tả sự cố kèm vị trí phòng học. Lưu ý: bản thử nghiệm này chưa kết nối máy chủ nên báo cáo chưa được chuyển tới bộ phận kỹ thuật.','fix',['device','vending']],
+ ['Nội dung trên UEH Prep có phải là thông báo chính thức của nhà trường không?','UEH Prep là sản phẩm prototype thuộc đồ án môn học Tư duy thiết kế của nhóm sinh viên UEH. Nội dung được tổng hợp dựa trên trải nghiệm thực tế và mang tính chất hướng dẫn trực quan.','about',[]]];
+
+const LOGO_UEH='https://cdn.phototourl.com/anon/2026-11-27-96f2db03-efbd-4e97-9cfa-342b7ea51622.png';
+const LOGO_PREP='https://cdn.phototourl.com/anon/2026-11-27-06af7dc9-1803-4008-b725-0cba5d5f5189.png';
+const Logo=({lazy})=>(
+<span className="logo-plate">
+  <img className="brand-ueh" src={LOGO_UEH} alt="UEH University" loading={lazy?'lazy':undefined} decoding="async"/>
+  <span style={{width:1,height:28,background:'#CDD3D9'}} aria-hidden="true"/>
+  <img className="brand-prep" src={LOGO_PREP} alt="UEH Prep" loading={lazy?'lazy':undefined} decoding="async"/>
+</span>
+);
+
+/* ================= ẢNH ================= */
+const IMG={
+  hero:[
+    'https://cdn2.tuoitre.vn/nld/291774122806476800/2025/8/15/phoi-canh-tong-the-ueh-nexus-campus-nha-trang-4-1755233587880382759127.jpg',
+    'https://ueh.edu.vn/images/upload/editer/20250913050931_20250428021953_co-so-nguyen-van-linh-ueh-duoc-cong-nhan-la-cong-trinh-xanh-thong-minh-va-quoc-te-tieu-bieu-cua-tp-hcm-chao-mung-50-nam-ngay-giai-phong-mien-nam-thong-nhat-dat-nuoc-14.jpg',
+    'https://ueh.edu.vn/images/upload/editer/Green%20campus_800-12.jpg'
+  ],
+  campus:{
+    A:'https://ueh.edu.vn/images/upload/editer/20260219071247_Picture2.png',
+    B:'https://en.ueh.edu.vn/images/upload/editer/Tham%20quan%20c%C6%A1%20s%E1%BB%9F%20xanh%20UEH%20(12).jpg',
+    N:'https://ueh.edu.vn/images/upload/editer/20250428021814_co-so-nguyen-van-linh-ueh-duoc-cong-nhan-la-cong-trinh-xanh-thong-minh-va-quoc-te-tieu-bieu-cua-tp-hcm-chao-mung-50-nam-ngay-giai-phong-mien-nam-thong-nhat-dat-nuoc-9.jpg'
+  },
+  guide:{
+    library:'https://ueh.edu.vn/images/upload/editer/Green%20campus_800-13.jpg',
+    device:'https://ueh.edu.vn/images/upload/editer/20250922013616_ueh-tham-du-hoi-thao-phat-trien-co-che-cong-nhan-chung-cho-chung-chi-vi-mo-tai-dai-hoc-masaryk-cong-hoa-sec%20(8).JPG'
+  }
+};
+
+/* Banner trang Danh mục (theo link đã cung cấp trong Prompt) */
+const BANNER={
+  all:IMG.hero[0],
+  study:'https://dsa.ueh.edu.vn/wp-content/uploads/2024/02/1920x750-6.jpg',
+  util:'https://ueh.edu.vn/images/upload/editer/20260107075633_cac%20tien%20ich%20cong%20nghe%20duoc%20cap%20nhat%20tai%20ueh.png',
+  move:'https://www.ueh.edu.vn/images/upload/editer/Thumb-Chien-luoc-dinh-vi-ueh.jpg',
+  /* Banner FAQ: chưa có link trong Prompt → tạm dùng ảnh khuôn viên đã có. Thay bằng link ảnh hỗ trợ sinh viên nếu có. */
+  faq:IMG.hero[2]
+};
+
+/*
+  ẢNH RIÊNG CHO TỪNG HƯỚNG DẪN — dán link vào đây, không cần sửa code khác.
+  cover   : ảnh cover (trang chi tiết + card ở trang danh mục)
+  steps   : mảng link ảnh cho Bước 1, 2, 3… (theo thứ tự; để '' nếu chưa có)
+  trouble : ảnh minh họa khu xử lý sự cố
+  Chưa có link → tự hiển thị minh họa SVG riêng của từng hướng dẫn (không dùng chung giữa các thiết bị).
+*/
+const GUIDE_IMG={
+  device:{cover:IMG.guide.device,steps:['','',''],trouble:''},
+  library:{cover:IMG.guide.library,steps:['','',''],trouble:''},
+  room:{cover:'https://ueh.edu.vn/images/upload/editer/20250913051009_co-so-nguyen-van-linh-khong-gian-hoc-tap-xanh-thong-minh-va-quoc-te-cua-ueh6.jpg',steps:['','',''],trouble:''},
+  map:{cover:'https://ueh.edu.vn/images/upload/editer/48%20kg%20toan%20canh%201.jpg',steps:['','',''],trouble:''},
+  shuttle:{cover:'https://www.ueh.edu.vn/images/upload/editer/UEH%20trien%20khai%20Shuttel%20Bus%20-%20Copy.png',steps:['','',''],trouble:''},
+  parking:{cover:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSn4B1ogvwLTwfnKEgbxSbJL0WBg8oODGqsU-Tr51BOITI6YuX0Iq_Y304&s=10',steps:['','',''],trouble:''},
+  vending:{cover:'https://www.ueh.edu.vn/images/upload/editer/20241105103223_may%20ban%20ca%20phe%202023.jpg',steps:['','',''],trouble:''},
+  canteen:{cover:'https://ueh.edu.vn/images/upload/editer/20250913051259_co-so-nguyen-van-linh-khong-gian-hoc-tap-xanh-thong-minh-va-quoc-te-cua-ueh7.jpg',steps:['','',''],trouble:''},
+  green:{cover:'https://www.ueh.edu.vn/images/upload/editer/English%20Zone%20-%20The%20first%20English%20park%20in%20UEH%20(1).jpg',steps:['','',''],trouble:''}
+};
+
+const SLIDES=[
+  {src:IMG.hero[0],tag:'Khuôn viên UEH',cap:'Tổng quan các cơ sở học tập'},
+  {src:IMG.hero[1],tag:'Sinh viên UEH',cap:'Sử dụng cơ sở vật chất mỗi ngày'},
+  {src:IMG.hero[2],tag:'Không gian học tập',cap:'Thư viện, phòng học, khu tự học'}
+];
+const CAMPUSES=[
+  {k:'A',name:'Cơ sở A',addr:'59C Nguyễn Đình Chiểu, Quận 3',note:'Trung tâm thành phố'},
+  {k:'B',name:'Cơ sở B',addr:'279 Nguyễn Tri Phương, Quận 10',note:'Cơ sở học tập chính'},
+  {k:'N',name:'Cơ sở N',addr:'Khu chức năng số 15, Bình Chánh',note:'Khuôn viên mở, nhiều cây xanh'}
+];
+const SHORT={library:'Thư viện',room:'Phòng học nhóm',device:'Máy chiếu',parking:'Gửi xe',canteen:'Canteen',vending:'Máy bán nước',shuttle:'Shuttle Bus',map:'Sơ đồ',green:'Không gian xanh'};
+const CAT_DESC={
+  study:'Thiết bị phòng học, thư viện thông minh và đặt phòng học nhóm.',
+  util:'Máy bán nước, canteen và không gian xanh, khu tự học mở.',
+  move:'Sơ đồ giảng đường, UEH Shuttle Bus và gửi xe tại các cơ sở.'
+};
+
+const SAVED={};
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');
+/* Chỉ mục tìm kiếm dựng 1 lần (tiêu đề, mô tả, đồ cần chuẩn bị, thiết bị, nội dung các bước); danh sách và số đếm trên bộ lọc dùng chung hàm này */
+const HAY=Object.fromEntries(GUIDES.map(g=>[g.id,norm([g.title,g.desc,g.need.join(' '),g.device||'',g.steps.map(s=>s.join(' ')).join(' ')].join(' '))]));
+const matchQ=(g,q)=>HAY[g.id].includes(norm(q.trim()));
+
+/* ================= COMPONENT DÙNG CHUNG ================= */
+const Photo=({src,alt,className='',style,fallback,eager})=>{
+  const [bad,setBad]=useState(false);
+  const show=src&&!bad;
+  return(<div className={'relative overflow-hidden bg-gradient-to-br from-[#E6F2F3] to-[#E7EEF5] '+className} style={style}>
+    {show&&<img src={src} alt={alt} loading={eager?'eager':'lazy'} decoding="async" referrerPolicy="no-referrer" onError={()=>setBad(true)} className="absolute inset-0 w-full h-full object-cover"/>}
+    {!show&&(fallback?<div className="absolute inset-0">{fallback}</div>:<div className="absolute inset-0 flex items-center justify-center text-[#075B55]/70 text-xs font-semibold px-4 text-center">{alt}</div>)}
+  </div>);
+};
+
+const Pill=({on,children,...p})=>(<button aria-pressed={on} {...p} className={'px-4 py-2 rounded-full text-sm font-medium border transition-colors '+(on?'bg-[#075B55] border-[#075B55] text-white':'bg-white border-slate-200 text-slate-600 hover:border-[#075B55] hover:text-[#075B55]')}>{children}</button>);
+
+const Modal=({onClose,title,children})=>{const ref=React.useRef(null);
+useEffect(()=>{const prev=document.activeElement,el=ref.current;const f=()=>[...el.querySelectorAll('button,input,select,textarea')].filter(x=>!x.disabled);
+(el.querySelector('input,textarea,select')||f()[0])?.focus();document.body.style.overflow='hidden';
+const k=e=>{if(e.key==='Escape')onClose();if(e.key==='Tab'){const a=f();if(!a.length)return;const s=a[0],l=a[a.length-1];if(e.shiftKey&&document.activeElement===s){e.preventDefault();l.focus()}else if(!e.shiftKey&&document.activeElement===l){e.preventDefault();s.focus()}}};
+document.addEventListener('keydown',k);return()=>{document.removeEventListener('keydown',k);document.body.style.overflow='';prev&&prev.focus&&prev.focus()}},[]);
+return ReactDOM.createPortal(<div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50" onClick={onClose}><div ref={ref} role="dialog" aria-modal="true" aria-label={title} onClick={e=>e.stopPropagation()} className="bg-white rounded-2xl w-full max-w-md max-h-[90vh] overflow-y-auto p-6 shadow-2xl border border-slate-100"><div className="flex items-center justify-between mb-4"><h2 className="text-xl font-bold text-[#075B55]">{title}</h2><button onClick={onClose} aria-label="Đóng" className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100"><X size={20}/></button></div>{children}</div></div>,document.body)};
+
+const inp="w-full border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm bg-white focus:border-[#075B55]";
+const Btn=({children,...p})=>(<button {...p} className={'inline-flex items-center justify-center gap-2 bg-[#075B55] text-white font-semibold rounded-xl px-5 py-2.5 hover:brightness-95 transition '+(p.className||'')}>{children}</button>);
+
+/* Badge dùng chung */
+const Badge=({tone='green',children})=>{
+  const t={green:'text-[#075B55] bg-[#E6F2F3] font-semibold',slate:'text-slate-500 bg-slate-100 font-medium',orange:'text-[#8E3D12] bg-[#FDEEE6] font-semibold'}[tone];
+  return <span className={'badge text-xs rounded-full px-2.5 py-0.5 '+t}>{children}</span>;
+};
+
+/* Breadcrumb dùng chung: items = [[nhãn, hàm|null], ...] */
+const Crumbs=({items,light})=>(
+  <nav aria-label="Breadcrumb" className={'crumb flex flex-wrap items-center gap-1.5 '+(light?'text-white/80':'text-slate-500')}>
+    {items.map(([l,fn],k)=>{
+      const last=k===items.length-1;
+      return(<React.Fragment key={k}>
+        {k>0&&<ChevronRight size={13} className="opacity-60 shrink-0" aria-hidden="true"/>}
+        {last||!fn
+          ?<span aria-current={last?'page':undefined} className={last?(light?'text-white font-semibold':'text-[#075B55] font-semibold'):''}>{l}</span>
+          :<button type="button" onClick={fn} className="py-1.5 -my-1.5 hover:underline underline-offset-4 transition-colors">{l}</button>}
+      </React.Fragment>);
+    })}
+  </nav>
+);
+
+/* Banner đầu trang dùng chung cho Directory & FAQ */
+const PageBanner=({img,eyebrow,title,desc,crumbs,children})=>{
+  const [bad,setBad]=useState(false);
+  useEffect(()=>{setBad(false)},[img]);
+  return(
+  <section className="relative overflow-hidden on-dark" style={{background:'#102E50'}}>
+    {img&&!bad&&<img src={img} alt="" decoding="async" referrerPolicy="no-referrer" onError={()=>setBad(true)} className="absolute inset-0 w-full h-full object-cover"/>}
+    <div className="absolute inset-0" style={{background:'linear-gradient(90deg,rgba(11,33,57,.92) 0%,rgba(11,33,57,.72) 55%,rgba(11,33,57,.45) 100%)'}} aria-hidden="true"/>
+    <div className="relative max-w-6xl mx-auto px-4 pt-8 pb-24 sm:pt-10 sm:pb-28">
+      <Crumbs light items={crumbs}/>
+      <div className="mt-8 max-w-2xl">
+        <span className="eyebrow" style={{color:'#F2C94C'}}>{eyebrow}</span>
+        <h1 className="page-h1 mt-2" style={{color:'#fff'}}>{title}</h1>
+        <p className="mt-3 text-white/85 leading-relaxed text-base sm:text-lg" style={{fontFamily:'var(--font-body)'}}>{desc}</p>
+        {children}
+      </div>
+    </div>
+  </section>);
+};
+
+/* Search bar dùng chung */
+const SearchBar=({value,onChange,placeholder,label})=>(
+  <div className="relative w-full">
+    <Search size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" aria-hidden="true"/>
+    <input type="search" value={value} onChange={e=>onChange(e.target.value)} aria-label={label} placeholder={placeholder} className="w-full rounded-xl border border-slate-300 bg-white pl-11 pr-10 py-3.5 text-[15px] focus:border-[#075B55]"/>
+    {value&&<button type="button" onClick={()=>onChange('')} aria-label="Xóa từ khóa" className="absolute right-3 top-1/2 -translate-y-1/2 p-1 rounded-md text-slate-400 hover:text-slate-700"><X size={16}/></button>}
+  </div>
+);
+
+/* Empty state & Skeleton dùng chung */
+const EmptyState=({title,onReset,resetLabel='Đặt lại bộ lọc'})=>(
+  <div className="text-center py-16 px-4 bg-white rounded-3xl border border-dashed border-slate-300" role="status">
+    <span className="mx-auto w-14 h-14 rounded-2xl bg-[#E6F2F3] text-[#075B55] flex items-center justify-center"><Search size={24}/></span>
+    <p className="mt-4 font-semibold text-slate-800" style={{fontFamily:'var(--font-ui)'}}>{title}</p>
+    {onReset&&<button type="button" onClick={onReset} className="mt-3 text-sm font-semibold text-[#075B55] underline underline-offset-4">{resetLabel}</button>}
+  </div>
+);
+const Skel=({kind})=>(
+  <div className="max-w-6xl mx-auto px-4 py-10 animate-pulse" role="status" aria-live="polite" aria-label="Đang tải nội dung">
+    <div className="h-4 w-48 bg-slate-200 rounded"/>
+    <div className="h-10 w-3/4 sm:w-1/2 bg-slate-200 rounded-lg mt-6"/>
+    <div className="h-4 w-full sm:w-2/3 bg-slate-200 rounded mt-4"/>
+    {kind==='detail'
+      ?<div className="grid lg:grid-cols-12 gap-6 mt-8"><div className="lg:col-span-4 h-56 bg-slate-200 rounded-2xl"/><div className="lg:col-span-8 h-96 bg-slate-200 rounded-2xl"/></div>
+      :<div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-8">{[0,1,2].map(k=><div key={k} className="h-72 bg-slate-200 rounded-2xl"/>)}</div>}
+  </div>
+);
+
+/* Card hướng dẫn (dùng ở Directory + Hướng dẫn liên quan) */
+function Card({g,onOpen}){
+  const gi=GUIDE_IMG[g.id]||{};
+  return(
+  <a href={'#guide-'+g.id} onClick={onOpen} className="group flex flex-col text-left bg-white rounded-3xl border border-slate-200 overflow-hidden hover:border-[#075B55] hover:shadow-lg hover:-translate-y-0.5 transition-all">
+   <div className="overflow-hidden">
+     <Photo src={gi.cover} alt={g.title} className="aspect-[16/10] group-hover:scale-105 transition-transform duration-500" fallback={<ArtTile id={g.id} cat={g.cat} className="w-full h-full"/>}/>
+   </div>
+   <div className="p-5 flex-1 flex flex-col">
+     <div className="flex flex-wrap gap-1.5 mb-2.5">
+       <Badge>{CATS[g.cat]}</Badge>
+       {g.campus.map(c=><Badge key={c} tone="slate">CS {c}</Badge>)}
+     </div>
+     <h3 className="card-h3 group-hover:text-[#075B55] transition-colors">{g.title}</h3>
+     <p className="body-sm mt-1.5 line-clamp-2">{g.desc}</p>
+     <div className="mt-auto pt-4">
+       <div className="pt-3 border-t border-slate-100 flex items-center justify-between caption">
+         <span className="flex items-center gap-1"><Clock size={13}/> {g.time} đọc</span>
+         <span className="font-semibold text-[#075B55] flex items-center gap-1 text-[13px]">Xem hướng dẫn <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform"/></span>
+       </div>
+     </div>
+   </div>
+  </a>);
+}
+
+/* ================= TRANG DANH MỤC (Educational Catalog) ================= */
+function Directory({cat,setCat,campus,setCampus,q,setQ,list,nav}){
+  const bannerKey=cat||'all';
+  const title=cat?CATS[cat]:'Cẩm nang hướng dẫn sử dụng';
+  const desc=cat?CAT_DESC[cat]:'Chọn một chủ đề bên dưới để xem hướng dẫn trực quan từng bước.';
+  const crumbs=[['Trang chủ',nav.home],['Cẩm nang',cat?()=>{setCat(null)}:null]];
+  if(cat)crumbs.push([CATS[cat],null]);
+  const countOf=k=>GUIDES.filter(g=>(!k||g.cat===k)&&(campus==='Tất cả cơ sở'||g.campus.includes(campus.slice(-1)))&&matchQ(g,q)).length;
+  const filtered=q||cat||campus!=='Tất cả cơ sở';
+  const reset=()=>{setCat(null);setQ('');setCampus('Tất cả cơ sở')};
+  return(<main>
+    <PageBanner img={BANNER[bannerKey]} eyebrow="Cẩm nang cơ sở vật chất UEH" title={title} desc={desc} crumbs={crumbs}/>
+    <div className="max-w-6xl mx-auto px-4 -mt-12 relative z-10">
+      <div className="bg-white rounded-3xl border border-slate-200 shadow-lg p-4 sm:p-6">
+        <SearchBar value={q} onChange={setQ} label="Tìm kiếm hướng dẫn" placeholder="Tìm máy chiếu, gửi xe..."/>
+        <div className="mt-5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+          <div className="flex flex-wrap gap-2" role="group" aria-label="Lọc theo chủ đề">
+            <Pill on={!cat} onClick={()=>setCat(null)}>Tất cả chủ đề <span className="opacity-70">({countOf(null)})</span></Pill>
+            {Object.entries(CATS).map(([k,l])=><Pill key={k} on={cat===k} onClick={()=>setCat(k)}>{l} <span className="opacity-70">({countOf(k)})</span></Pill>)}
+          </div>
+          <div className="flex items-center gap-2 flex-wrap">
+            <span className="caption font-semibold">Cơ sở:</span>
+            {['Tất cả cơ sở','Cơ sở A','Cơ sở B','Cơ sở N'].map(c=>(
+              <button key={c} type="button" aria-pressed={campus===c} onClick={()=>setCampus(c)} className={'px-3 py-1.5 rounded-lg text-[13px] font-semibold border transition-colors '+(campus===c?'bg-[#102E50] border-[#102E50] text-white':'bg-white border-slate-200 text-slate-600 hover:border-[#102E50]')}>{c==='Tất cả cơ sở'?'Tất cả':c}</button>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+    <section className="max-w-6xl mx-auto px-4 py-10 sm:py-12" aria-live="polite">
+      <div className="flex items-center justify-between gap-3 mb-6">
+        <p className="body-sm"><strong className="text-slate-800">{list.length}</strong> hướng dẫn{q&&<> cho “{q}”</>}</p>
+        {filtered&&<button type="button" onClick={reset} className="text-sm font-semibold text-[#075B55] hover:underline underline-offset-4">Xóa bộ lọc</button>}
+      </div>
+      {list.length===0
+        ?<EmptyState title="Không tìm thấy bài hướng dẫn phù hợp với từ khóa của bạn." onReset={reset}/>
+        :<div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">{list.map(item=><Card key={item.id} g={item} onOpen={()=>{}}/>)}</div>}
+    </section>
+  </main>);
+}
+
+/* ================= TRANG CHI TIẾT (Step-by-step Tutorial) ================= */
+function Detail({g,user,askLogin,nav,back}){
+ const gi=GUIDE_IMG[g.id]||{};
+ const Ic=ICON[g.id]||BookOpen;
+ const [mode,setMode]=useState('step');
+ const [i,setI]=useState(0);
+ const [done,setDone]=useState(()=>{try{return JSON.parse(localStorage.getItem('uehprep-'+g.id)||'[]')}catch(e){return[]}});
+ const [rep,setRep]=useState(false);const [sent,setSent]=useState(false);const [desc,setDesc]=useState('');const [err,setErr]=useState(false);
+ const [cm,setCm]=useState(()=>SAVED[g.id]||COMMENTS.map((c,k)=>[c[0],c[1],'s'+k,c[2]]).filter(c=>!c[3]||c[3]===g.id));const [txt,setTxt]=useState('');
+ const toggle=k=>setDone(d=>{const n=d.includes(k)?d.filter(x=>x!==k):[...d,k];try{localStorage.setItem('uehprep-'+g.id,JSON.stringify(n))}catch(e){}return n});
+ const post=()=>{if(!txt.trim())return;const n=[[user.name,txt.trim(),'n'+Date.now()],...cm];SAVED[g.id]=n;setCm(n);setTxt('')};
+ const pct=Math.round(done.length/g.steps.length*100);
+ const allDone=done.length===g.steps.length;
+ const jump=k=>{setI(k);if(mode==='all'){const el=document.getElementById('step-'+k);el&&el.scrollIntoView({behavior:'smooth',block:'start'})}};
+ const stepRef=React.useRef(null);const firstRun=React.useRef(true);
+ /* Đổi bước (chế độ từng bước): nếu đầu thẻ bị header dính che khuất thì cuộn lại để thấy minh họa + tiêu đề bước mới (quan trọng trên điện thoại) */
+ useEffect(()=>{if(firstRun.current){firstRun.current=false;return}
+   const el=stepRef.current;if(mode!=='step'||!el)return;
+   const hh=(document.querySelector('header')||{}).offsetHeight||0;
+   if(el.getBoundingClientRect().top<hh+8)el.scrollIntoView({block:'start'});
+ },[i]);
+ const related=useMemo(()=>{
+   const others=GUIDES.filter(x=>x.id!==g.id);
+   const score=x=>(x.cat===g.cat?2:0)+(x.campus.some(c=>g.campus.includes(c))?1:0);
+   return others.map(x=>[x,score(x)]).sort((a,b)=>b[1]-a[1]).slice(0,3).map(x=>x[0]);
+ },[g.id]);
+
+ const Media=k=>(
+   <Photo src={gi.steps&&gi.steps[k]} alt={'Minh họa bước '+(k+1)+': '+g.steps[k][0]} className="aspect-[16/9] rounded-2xl border border-slate-200 mb-6"
+     fallback={<StepScene type={g.id} stepIdx={k} total={g.steps.length} title={g.steps[k][0]}/>}/>
+ );
+ const StepBody=(s,k)=>(
+   <div>
+     {gi.steps&&gi.steps[k]?Media(k):<div className="mb-6"><StepScene type={g.id} stepIdx={k} total={g.steps.length} title={g.steps[k][0]}/></div>}
+     <span className="eyebrow">Bước {k+1} / {g.steps.length}</span>
+     <h3 className="step-h3 mt-1.5">{s[0]}</h3>
+     <p className="body-read mt-3">{s[1]}</p>
+     <button type="button" onClick={()=>toggle(k)} aria-pressed={done.includes(k)} className={'mt-5 inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold border transition-colors '+(done.includes(k)?'bg-[#075B55] border-[#075B55] text-white':'bg-white border-slate-300 text-slate-700 hover:border-[#075B55] hover:text-[#075B55]')}>
+       <span className={'w-5 h-5 rounded-full border-2 flex items-center justify-center '+(done.includes(k)?'border-white':'border-slate-300')}>{done.includes(k)&&<Check size={12}/>}</span>
+       {done.includes(k)?'Đã hoàn thành bước này':'Đánh dấu hoàn thành'}
+     </button>
+   </div>
+ );
+
+ return(<main>
+ {/* Hero bài hướng dẫn */}
+ <section className="bg-white/70 border-b border-slate-200">
+  <div className="max-w-6xl mx-auto px-4 pt-6 pb-10 sm:pb-12">
+    <Crumbs items={[['Trang chủ',nav.home],['Cẩm nang',()=>nav.all(null)],[CATS[g.cat],()=>nav.all(g.cat)],[g.title,null]]}/>
+    <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center mt-6">
+      <div className="lg:col-span-6 order-2 lg:order-1">
+        <div className="flex flex-wrap items-center gap-2 mb-4"><Badge>{CATS[g.cat]}</Badge><span className="caption">Cập nhật cho năm học 2026</span></div>
+        <h1 className="page-h1">{g.title}</h1>
+        <p className="body-read mt-4">{g.desc}</p>
+        <button type="button" onClick={back} className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-slate-500 hover:text-[#075B55] transition-colors"><ChevronLeft size={17}/> Quay lại danh sách hướng dẫn</button>
+      </div>
+      <div className="lg:col-span-6 order-1 lg:order-2">
+        <Photo src={gi.cover} alt={'Ảnh cover: '+g.title} className="aspect-[16/10] rounded-3xl border border-slate-200 shadow-lg" fallback={<ArtTile id={g.id} cat={g.cat} className="w-full h-full" size={48}/>}/>
+      </div>
+    </div>
+    <div className="grid sm:grid-cols-3 gap-4 mt-8">
+      {[[MapPin,'Cơ sở áp dụng',g.campus.map(c=>'Cơ sở '+c).join(', ')],[Clock,'Thời gian thao tác','Khoảng '+g.time],[CreditCard,'Cần chuẩn bị',g.need.join(', ')]].map(([I,l,v])=>(
+        <div key={l} className="flex gap-3 items-start bg-white/80 border border-slate-200 rounded-2xl p-4">
+          <span className="w-10 h-10 rounded-xl bg-[#E6F2F3] text-[#075B55] flex items-center justify-center shrink-0"><I size={19}/></span>
+          <div><span className="caption block">{l}</span><strong className="text-slate-900 text-[15px] leading-snug" style={{fontFamily:'var(--font-ui)',fontWeight:600}}>{v}</strong></div>
+        </div>))}
+    </div>
+  </div>
+ </section>
+
+ {/* Nội dung chính: Mục lục + Các bước */}
+ <section className="max-w-6xl mx-auto px-4 py-10 sm:py-12 grid lg:grid-cols-12 gap-8">
+  <aside className="lg:col-span-4 lg:sticky lg:top-36 self-start" aria-label="Mục lục các bước">
+    <div className="bg-white border border-slate-200 rounded-2xl p-5">
+      <div className="flex items-center gap-2 mb-1"><BookOpen size={18} className="text-[#075B55]"/><h2 className="card-h3">Mục lục các bước</h2></div>
+      <div className="flex items-center justify-between mt-3 caption"><span>{done.length}/{g.steps.length} bước hoàn thành</span><span className="font-semibold text-[#075B55]">{pct}%</span></div>
+      <div className="h-1.5 bg-slate-100 rounded-full mt-1.5" role="progressbar" aria-valuenow={pct} aria-valuemin="0" aria-valuemax="100" aria-label="Tiến độ hướng dẫn"><div className="h-1.5 bg-[#075B55] rounded-full transition-all duration-500" style={{width:pct+'%'}}/></div>
+      <ol className="mt-4 space-y-1.5">
+        {g.steps.map((s,k)=>{
+          const cur=mode==='step'&&i===k;
+          return(<li key={k}>
+            <button type="button" onClick={()=>jump(k)} aria-current={cur?'step':undefined} className={'w-full text-left flex gap-3 items-start rounded-xl px-3 py-2.5 transition-colors '+(cur?'bg-[#E6F2F3]':'hover:bg-slate-50')}>
+              <span className={'shrink-0 w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold mt-0.5 '+(done.includes(k)?'bg-[#075B55] text-white':(cur?'bg-[#EE763C] text-white':'bg-slate-100 text-slate-500'))}>{done.includes(k)?<Check size={13}/>:k+1}</span>
+              <span className={'text-sm leading-snug '+(cur?'text-[#075B55] font-semibold':'text-slate-700')} style={{fontFamily:'var(--font-ui)'}}>{s[0]}</span>
+            </button>
+          </li>);
+        })}
+      </ol>
+    </div>
+  </aside>
+
+  <div className="lg:col-span-8">
+    <div className="flex items-center justify-between gap-2 flex-wrap">
+      <div className="flex gap-2" role="group" aria-label="Chế độ xem">
+        <Pill on={mode==='step'} onClick={()=>setMode('step')}>Xem từng bước</Pill>
+        <Pill on={mode==='all'} onClick={()=>setMode('all')}>Xem toàn bộ bài</Pill>
+      </div>
+      <span className="caption font-semibold">Tiến độ: {pct}%</span>
+    </div>
+
+    <div ref={stepRef} className="scroll-mt-40 mt-4 bg-white border border-slate-200 rounded-3xl p-5 sm:p-8 shadow-sm">
+      {mode==='step'?(
+        <div key={i} className="page-fade">
+          {StepBody(g.steps[i],i)}
+          <div className="flex justify-between items-center gap-3 mt-8 pt-5 border-t border-slate-100">
+            <button type="button" disabled={i===0} onClick={()=>setI(i-1)} className="inline-flex items-center gap-1.5 text-sm font-semibold px-4 py-2.5 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-50 disabled:opacity-35 disabled:cursor-not-allowed"><ChevronLeft size={16}/> Bước trước</button>
+            <span className="caption font-semibold">{i+1} / {g.steps.length}</span>
+            <Btn type="button" disabled={i===g.steps.length-1} onClick={()=>setI(i+1)} className="disabled:opacity-35 disabled:cursor-not-allowed text-sm">Bước tiếp <ChevronRight size={16}/></Btn>
+          </div>
+        </div>
+      ):(
+        <div className="space-y-10 divide-y divide-slate-100">{g.steps.map((s,k)=><div key={k} id={'step-'+k} className={'scroll-mt-40 '+(k>0?'pt-10':'')}>{StepBody(s,k)}</div>)}</div>
+      )}
+    </div>
+
+    {allDone&&<div className="mt-4 flex items-center gap-3 rounded-2xl border border-[#075B55]/25 bg-[#E6F2F3] p-4 page-fade" role="status"><CheckCircle2 className="text-[#075B55] shrink-0"/><p className="text-sm font-semibold text-[#054842]" style={{fontFamily:'var(--font-ui)'}}>Bạn đã hoàn thành tất cả các bước của hướng dẫn này.</p></div>}
+
+    {/* Xử lý sự cố */}
+    <section className="mt-12" aria-labelledby="trouble-h">
+      <h2 id="trouble-h" className="sec-h2 flex items-center gap-2.5"><AlertTriangle size={22} className="text-[#EE763C]"/> Lưu ý & Xử lý lỗi thường gặp</h2>
+      <div className="mt-5 grid sm:grid-cols-5 gap-5 items-start">
+        <Photo src={gi.trouble} alt={'Minh họa xử lý sự cố: '+g.title} className="sm:col-span-2 aspect-[4/3] rounded-2xl border border-slate-200"
+          fallback={<div className="w-full h-full flex flex-col items-center justify-center gap-3" style={{background:'#FDEEE6'}}><span className="w-16 h-16 rounded-2xl bg-white shadow-sm flex items-center justify-center text-[#EE763C]"><Ic size={30}/></span><span className="caption font-semibold text-[#8E3D12] px-4 text-center">{SHORT[g.id]}: khi gặp sự cố</span></div>}/>
+        <div className="sm:col-span-3 space-y-3">
+          {g.trouble.map((t,k)=><div key={k} className="bg-white border border-slate-200 border-l-4 border-l-[#EE763C] rounded-xl p-4"><strong className="text-[15px] text-slate-900" style={{fontFamily:'var(--font-ui)',fontWeight:600}}>{t[0]}</strong><p className="body-sm mt-1">{t[1]}</p></div>)}
+        </div>
+      </div>
+      {g.device&&<button type="button" onClick={()=>{setSent(false);setDesc('');setErr(false);setRep(true)}} className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-[#EE763C] bg-[#FDEEE6] border border-[#EE763C]/30 hover:bg-[#EE763C] hover:text-white px-4 py-2.5 rounded-xl transition-colors"><Wrench size={16}/> Thiết bị này đang hỏng? Báo lỗi ngay</button>}
+    </section>
+  </div>
+ </section>
+
+ {/* Hướng dẫn liên quan */}
+ <section className="max-w-6xl mx-auto px-4 pb-6" aria-labelledby="related-h">
+   <div className="flex items-end justify-between gap-3">
+     <div><span className="eyebrow">Xem thêm</span><h2 id="related-h" className="sec-h2 mt-1">Hướng dẫn liên quan</h2></div>
+     <button type="button" onClick={()=>nav.all(null)} className="hidden sm:inline-flex items-center gap-1.5 text-sm font-semibold text-[#075B55] hover:underline underline-offset-4">Xem tất cả <ArrowRight size={15}/></button>
+   </div>
+   <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-6">{related.map(r=><Card key={r.id} g={r} onOpen={()=>{}}/>)}</div>
+ </section>
+
+ {/* Bình luận */}
+ <section className="max-w-3xl mx-auto px-4 py-14" aria-labelledby="cm-h">
+   <h2 id="cm-h" className="sec-h2 flex items-center gap-2.5"><MessageCircle size={22} className="text-[#075B55]"/> Ghi chú thực tế từ sinh viên</h2>
+   <p className="caption mt-2">Bình luận bạn gửi chỉ lưu tạm trong phiên này (chưa có máy chủ) và sẽ mất khi tải lại trang.</p>
+   {user?(<div className="mt-5 flex gap-2"><input className={inp} value={txt} onChange={e=>setTxt(e.target.value)} onKeyDown={e=>{if(e.key==='Enter')post()}} placeholder="Chia sẻ mẹo sử dụng nhanh của bạn..." aria-label="Bình luận"/><Btn type="button" onClick={post}><Send size={15}/> Gửi</Btn></div>)
+   :(<div className="mt-5 bg-white border border-slate-200 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3"><span className="body-sm">Đăng nhập bằng MSSV để đóng góp mẹo sử dụng thực tế.</span><button type="button" onClick={askLogin} className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#075B55] hover:underline"><LogIn size={15}/> Đăng nhập ngay</button></div>)}
+   {cm.length===0&&<p className="body-sm mt-6">Chưa có ghi chú nào cho bài này.</p>}
+   <ul className="mt-6 space-y-3">{cm.map(c=><li key={c[2]} className="flex gap-3"><span className="w-9 h-9 rounded-full bg-[#075B55] text-white flex items-center justify-center text-xs font-bold shrink-0 mt-0.5" style={{fontFamily:'var(--font-ui)'}}>{c[0][0]}</span><div className="bg-white border border-slate-200/80 rounded-2xl px-4 py-3 flex-1"><strong className="text-xs text-slate-900 block" style={{fontFamily:'var(--font-ui)',fontWeight:600}}>{c[0]}{String(c[2])[0]==='s'&&<span className="font-normal text-slate-500"> · Bình luận mẫu</span>}</strong><p className="body-sm mt-1">{c[1]}</p></div></li>)}</ul>
+ </section>
+
+ {rep&&<Modal title="Báo hỏng thiết bị" onClose={()=>setRep(false)}>{sent?(<div><p className="flex items-center gap-2 text-[#075B55] font-semibold"><CheckCircle2/> Đã kiểm tra nội dung báo cáo.</p><p className="body-sm mt-3">Đây là bản thử nghiệm chưa kết nối máy chủ nên báo cáo <strong>chưa được gửi</strong> tới bộ phận kỹ thuật. Với sự cố cần xử lý ngay, vui lòng liên hệ trực tiếp theo thông tin ở chân trang.</p><Btn className="mt-5 w-full" onClick={()=>setRep(false)}>Đóng</Btn></div>):(<div className="space-y-3.5"><label className="block text-sm font-semibold text-slate-700">Thiết bị<input className={inp+' mt-1 font-normal'} defaultValue={g.device||g.title}/></label><label className="block text-sm font-semibold text-slate-700">Cơ sở<select className={inp+' mt-1 font-normal'}>{g.campus.map(c=><option key={c}>Cơ sở {c}</option>)}</select></label><label className="block text-sm font-semibold text-slate-700">Mô tả sự cố<textarea rows="3" value={desc} onChange={e=>setDesc(e.target.value)} aria-invalid={err} className={inp+' mt-1 font-normal'} placeholder="Ví dụ: Phòng B1.302 – Máy chiếu không lên tín hiệu HDMI..."/></label>{err&&<p role="alert" className="text-xs text-red-600">Vui lòng nhập mô tả ngắn trước khi gửi.</p>}<Btn className="w-full" onClick={()=>desc.trim()?setSent(true):setErr(true)}>Gửi báo cáo</Btn><p className="caption text-center">Giao diện mô phỏng phục vụ kiểm thử Prototype: báo cáo chưa được gửi đi.</p></div>)}</Modal>}
+ </main>);}
+
+/* ================= TRANG FAQ (Khu vực hỗ trợ sinh viên) ================= */
+function Accordion({q,open,onToggle,id,children}){
+  return(
+  <div className={'bg-white border rounded-2xl transition-colors '+(open?'border-[#075B55] shadow-sm':'border-slate-200 hover:border-slate-300')}>
+    <h3 className="m-0">
+      <button type="button" id={'faq-b-'+id} aria-expanded={open} aria-controls={'faq-p-'+id} onClick={onToggle} className="w-full text-left flex items-start justify-between gap-4 p-5">
+        <span className="card-h3 text-[1.0625rem]">{q}</span>
+        <span className={'shrink-0 w-8 h-8 rounded-full flex items-center justify-center transition-all duration-300 '+(open?'bg-[#075B55] text-white rotate-180':'bg-slate-100 text-slate-500')}><ChevronDown size={17}/></span>
+      </button>
+    </h3>
+    <div id={'faq-p-'+id} role="region" aria-labelledby={'faq-b-'+id} className={'grid transition-[grid-template-rows] duration-300 ease-out '+(open?'grid-rows-[1fr]':'grid-rows-[0fr]')}>
+      <div className="overflow-hidden" style={{visibility:open?'visible':'hidden',transition:'visibility 0s linear '+(open?'0s':'.3s')}}>
+        <div className="px-5 pb-5 pt-0">{children}</div>
+      </div>
+    </div>
+  </div>);
+}
+
+function FaqPage({nav,user}){
+  const [qq,setQq]=useState('');
+  const [topic,setTopic]=useState('all');
+  const [openIdx,setOpenIdx]=useState(0);
+  const [fn,setFn]=useState(user?user.name:'');const [fe,setFe]=useState('');const [fq,setFq]=useState('');
+  const [fsent,setFsent]=useState(false);const [ferr,setFerr]=useState('');
+  const items=useMemo(()=>FAQ.map((f,k)=>({k,q:f[0],a:f[1],topic:f[2],rel:f[3]})).filter(x=>(topic==='all'||x.topic===topic)&&norm(x.q+' '+x.a).includes(norm(qq.trim()))),[qq,topic]);
+  const reset=()=>{setQq('');setTopic('all')};
+  const submit=e=>{e.preventDefault();
+    if(!fn.trim()||!fq.trim()){setFerr('Vui lòng nhập họ tên và nội dung câu hỏi.');return}
+    if(fe.trim()&&!/^\S+@\S+\.\S+$/.test(fe.trim())){setFerr('Email chưa đúng định dạng.');return}
+    setFerr('');setFsent(true)};
+  return(<main>
+    <PageBanner img={BANNER.faq} eyebrow="Hỗ trợ sinh viên" title="Câu hỏi thường gặp" desc="Giải đáp nhanh những thắc mắc phổ biến của tân sinh viên UEH." crumbs={[['Trang chủ',nav.home],['Hỏi đáp',null]]}/>
+    <div className="max-w-6xl mx-auto px-4 -mt-12 relative z-10">
+      <div className="bg-white rounded-3xl border border-slate-200 shadow-lg p-4 sm:p-6">
+        <SearchBar value={qq} onChange={setQq} label="Tìm câu hỏi" placeholder="Tìm: thẻ sinh viên, báo lỗi..."/>
+        <div className="mt-5 flex flex-wrap gap-2" role="group" aria-label="Lọc theo nhóm câu hỏi">
+          <Pill on={topic==='all'} onClick={()=>setTopic('all')}>Tất cả nhóm</Pill>
+          {FAQ_TOPICS.map(([k,l,I])=><Pill key={k} on={topic===k} onClick={()=>setTopic(k)}><span className="inline-flex items-center gap-1.5"><I size={14}/>{l}</span></Pill>)}
+        </div>
+      </div>
+    </div>
+
+    <section className="max-w-3xl mx-auto px-4 py-10 sm:py-12" aria-live="polite">
+      {items.length===0
+        ?<EmptyState title="Không tìm thấy câu hỏi phù hợp." onReset={reset} resetLabel="Xem tất cả câu hỏi"/>
+        :FAQ_TOPICS.filter(([k])=>items.some(x=>x.topic===k)).map(([k,l,I])=>(
+          <div key={k} className="mb-9 last:mb-0">
+            <div className="flex items-center gap-3 mb-4">
+              <span className="w-10 h-10 rounded-xl bg-[#E6F2F3] text-[#075B55] flex items-center justify-center"><I size={20}/></span>
+              <h2 className="sec-h2" style={{fontSize:'1.35rem'}}>{l}</h2>
+            </div>
+            <div className="space-y-3">
+              {items.filter(x=>x.topic===k).map(x=>(
+                <Accordion key={x.k} id={x.k} q={x.q} open={openIdx===x.k} onToggle={()=>setOpenIdx(openIdx===x.k?null:x.k)}>
+                  <p className="body-read">{x.a}</p>
+                  {x.rel.length>0&&<div className="mt-4 pt-4 border-t border-slate-100 flex flex-wrap items-center gap-2">
+                    <span className="caption font-semibold">Xem hướng dẫn liên quan:</span>
+                    {x.rel.map(id=><a key={id} href={'#guide-'+id} className="inline-flex items-center gap-1 text-[13px] font-semibold text-[#075B55] bg-[#E6F2F3] hover:bg-[#075B55] hover:text-white rounded-full px-3 py-1 transition-colors">{SHORT[id]} <ArrowRight size={13}/></a>)}
+                  </div>}
+                </Accordion>
+              ))}
+            </div>
+          </div>))}
+    </section>
+
+    {/* Liên hệ / gửi câu hỏi */}
+    <section className="max-w-6xl mx-auto px-4 pb-20" aria-labelledby="contact-h">
+      <div className="rounded-3xl overflow-hidden grid lg:grid-cols-5 border border-slate-200 bg-white shadow-sm">
+        <div className="lg:col-span-2 p-7 sm:p-9 on-dark" style={{background:'#075B55'}}>
+          <span className="eyebrow" style={{color:'#F2C94C'}}>Vẫn cần hỗ trợ?</span>
+          <h2 id="contact-h" className="sec-h2 mt-2" style={{color:'#fff'}}>Gửi câu hỏi cho nhóm UEH Prep</h2>
+          <ul className="mt-6 space-y-3 text-white/90 text-sm" style={{fontFamily:'var(--font-ui)'}}>
+            <li className="flex gap-2.5 items-start"><MapPin size={17} className="shrink-0 mt-0.5 text-[#F2C94C]"/> 279 Nguyễn Tri Phương, Phường 5, Quận 10, TP.HCM (Cơ sở B)</li>
+            <li className="flex gap-2.5 items-center"><Phone size={17} className="shrink-0 text-[#F2C94C]"/> (028) 3829 5299</li>
+            <li className="flex gap-2.5 items-center"><Mail size={17} className="shrink-0 text-[#F2C94C]"/> hotro@uehprep.edu.vn</li>
+          </ul>
+          <button type="button" onClick={()=>nav.all(null)} className="mt-8 inline-flex items-center gap-2 bg-[#EE763C] text-white font-semibold rounded-xl px-5 py-2.5 hover:brightness-95 transition text-sm">Khám phá cẩm nang <ArrowRight size={16}/></button>
+        </div>
+        <div className="lg:col-span-3 p-7 sm:p-9">
+          {fsent?(
+            <div className="h-full flex flex-col items-center justify-center text-center py-8" role="status">
+              <span className="w-14 h-14 rounded-2xl bg-[#E6F2F3] text-[#075B55] flex items-center justify-center"><CheckCircle2 size={28}/></span>
+              <p className="mt-4 font-semibold text-slate-900" style={{fontFamily:'var(--font-ui)'}}>Đã kiểm tra nội dung câu hỏi.</p>
+              <p className="body-sm mt-2 max-w-sm">Đây là bản thử nghiệm chưa kết nối máy chủ nên câu hỏi <strong>chưa được gửi</strong> tới nhóm UEH Prep.</p>
+              <button type="button" onClick={()=>{setFsent(false);setFq('')}} className="mt-3 text-sm font-semibold text-[#075B55] underline underline-offset-4">Quay lại biểu mẫu</button>
+            </div>
+          ):(
+            <form onSubmit={submit} className="space-y-4" noValidate>
+              <div className="grid sm:grid-cols-2 gap-4">
+                <label className="block text-sm font-semibold text-slate-700" style={{fontFamily:'var(--font-ui)'}}>Họ và tên<input className={inp+' mt-1 font-normal'} value={fn} onChange={e=>setFn(e.target.value)} placeholder="Nguyễn Văn A"/></label>
+                <label className="block text-sm font-semibold text-slate-700" style={{fontFamily:'var(--font-ui)'}}>Email (không bắt buộc)<input type="email" className={inp+' mt-1 font-normal'} value={fe} onChange={e=>setFe(e.target.value)} placeholder="ten@email.com"/></label>
+              </div>
+              <label className="block text-sm font-semibold text-slate-700" style={{fontFamily:'var(--font-ui)'}}>Câu hỏi của bạn<textarea rows="4" className={inp+' mt-1 font-normal'} value={fq} onChange={e=>setFq(e.target.value)} placeholder="Nhập câu hỏi bạn đang thắc mắc..."/></label>
+              {ferr&&<p role="alert" className="text-xs text-red-600">{ferr}</p>}
+              <div className="flex flex-wrap items-center gap-3"><Btn type="submit"><Send size={15}/> Gửi câu hỏi</Btn><span className="caption">Giao diện mô phỏng phục vụ kiểm thử Prototype.</span></div>
+            </form>
+          )}
+        </div>
+      </div>
+    </section>
+  </main>);
+}
+
+/* ================= TRANG CHỦ (giữ nguyên v3.2) ================= */
+function Hero({onExplore,onSearch}){
+  /* pos tăng dần (không quay vòng) để ảnh luôn lướt từ phải sang trái; dir = hướng lần chuyển gần nhất */
+  const [pos,setPos]=useState(0);const [dir,setDir]=useState(1);const [pause,setPause]=useState(false);const [t,setT]=useState('');
+  const n=SLIDES.length;
+  const mod=(a,b)=>((a%b)+b)%b;
+  const i=mod(pos,n);
+  const step=d=>{setDir(d>0?1:-1);setPos(p=>p+d)};
+  useEffect(()=>{
+    /* Tự chuyển ảnh sau mỗi 3 giây; không tự chuyển khi đang rê chuột/focus hoặc khi máy bật "giảm chuyển động" */
+    if(pause||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))return;
+    const id=setInterval(()=>{setDir(1);setPos(p=>p+1)},3000);return()=>clearInterval(id);
+  },[pause,n,pos]);
+  const goTo=k=>{if(k!==i)step(k-i)};
+  return(
+  <section className="relative overflow-hidden" style={{backgroundColor:'#EAF4FC'}}>
+    {/* Ảnh nền hero + lớp trắng mờ phủ lên để chữ và các chức năng phía trên nổi bật */}
+    <div className="absolute inset-0" aria-hidden="true" style={{backgroundImage:'url("https://www.ueh.edu.vn/images/upload/editer/20260508172402_1.jpg")',backgroundSize:'cover',backgroundPosition:'center'}}/>
+    <div className="absolute inset-0" aria-hidden="true" style={{background:'linear-gradient(90deg,rgba(255,255,255,.85) 0%,rgba(255,255,255,.60) 45%,rgba(255,255,255,.20) 100%)'}}/>
+    <div className="absolute inset-x-0 bottom-0 h-24" aria-hidden="true" style={{background:'linear-gradient(to top,rgba(251,252,254,.75),rgba(251,252,254,0))'}}/>
+    <div className="max-w-6xl mx-auto px-4 pt-10 pb-24 sm:pt-16 sm:pb-28 relative">
+      <div className="grid lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+        <div className="lg:col-span-6 order-2 lg:order-1">
+          <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#075B55] bg-[#E6F2F3] px-3 py-1.5 rounded-full mb-5">
+            <Sparkles size={13}/> Cẩm nang cơ sở vật chất UEH
+          </span>
+          <h1 className="hero-title hero-xl">
+            Navigate UEH campus <span className="hero-mark">with ease</span> from day one
+          </h1>
+          <p className="mt-5 text-base sm:text-lg text-[#24384A] font-medium leading-relaxed max-w-xl">
+            Tra cứu cách dùng máy chiếu, thư viện thông minh, bãi giữ xe và các tiện ích tại Cơ sở A, B, N qua từng bước minh họa ngắn gọn.
+          </p>
+          <form onSubmit={e=>{e.preventDefault();onSearch(t.trim())}} className="mt-7 flex flex-col sm:flex-row gap-2.5 max-w-xl" role="search">
+            <div className="relative flex-1">
+              <Search size={17} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"/>
+              <input value={t} onChange={e=>setT(e.target.value)} aria-label="Tìm hướng dẫn" placeholder="Ví dụ: máy chiếu, gửi xe, đặt phòng..." className="w-full rounded-xl border border-slate-300 bg-white pl-10 pr-3 py-3 text-sm focus:border-[#075B55]"/>
+            </div>
+            <Btn type="submit" className="px-5 py-3 text-sm whitespace-nowrap"><Search size={16}/> Tìm hướng dẫn</Btn>
+          </form>
+          <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2">
+            <button onClick={onExplore} className="inline-flex items-center gap-1.5 py-2 -my-2 text-sm font-semibold text-[#EE763C] hover:underline underline-offset-4">Khám phá ngay <ArrowRight size={16}/></button>
+            <span className="text-xs text-slate-500">{GUIDES.length} hướng dẫn · 3 cơ sở</span>
+          </div>
+        </div>
+
+        <div className="lg:col-span-6 order-1 lg:order-2" onMouseEnter={()=>setPause(true)} onMouseLeave={()=>setPause(false)} onFocus={e=>{if(e.target.matches&&e.target.matches(':focus-visible'))setPause(true)}} onBlur={()=>setPause(false)}>
+          <div className="relative rounded-3xl overflow-hidden shadow-xl border border-slate-200 aspect-[4/3] bg-[#E7EEF5]" role="group" aria-roledescription="carousel" aria-label="Hình ảnh UEH">
+            {SLIDES.map((s,k)=>{
+              let off=mod(k-pos,n);if(off>n/2)off-=n; /* 0 = đang hiện, 1 = chờ bên phải, -1 = vừa lướt qua bên trái */
+              const jump=(dir>0&&off===1)||(dir<0&&off===-1); /* ảnh "quay vòng" ra sau hàng: dịch tức thì, không lướt ngược qua khung */
+              return(
+              <div key={k} className={'hero-slide'+(jump?' jump':'')} style={{transform:'translateX('+(off*100)+'%)'}} aria-hidden={k!==i}>
+                <Photo src={s.src} alt={s.tag} eager={k===0} className="w-full h-full"/>
+              </div>);
+            })}
+            <div className="absolute inset-x-0 bottom-0 p-4 sm:p-5 pt-16" style={{background:'linear-gradient(to top, rgba(11,33,57,.82), rgba(11,33,57,0))'}}>
+              <span className="text-[11px] font-bold uppercase tracking-wider text-[#F2C94C]">{SLIDES[i].tag}</span>
+              <p className="text-white text-sm sm:text-base font-semibold mt-0.5">{SLIDES[i].cap}</p>
+            </div>
+            <button onClick={()=>step(-1)} aria-label="Ảnh trước" className="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/90 hover:bg-white text-[#102E50] flex items-center justify-center shadow"><ChevronLeft size={18}/></button>
+            <button onClick={()=>step(1)} aria-label="Ảnh sau" className="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/90 hover:bg-white text-[#102E50] flex items-center justify-center shadow"><ChevronRight size={18}/></button>
+          </div>
+          <div className="flex justify-center gap-2 mt-4">
+            {SLIDES.map((s,k)=><button key={k} onClick={()=>goTo(k)} aria-label={'Xem ảnh '+(k+1)+': '+s.tag} aria-current={k===i} className={'h-2 rounded-full transition-all '+(k===i?'w-8 bg-[#075B55]':'w-2 bg-slate-300 hover:bg-slate-400')}/>)}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>);
+}
+
+function QuickAccess({onOthers}){
+  const byId=id=>GUIDES.find(g=>g.id===id);
+  const items=[['library',Library],['room',Users],['device',Projector],['parking',ParkingCircle],['canteen',Utensils]].map(([id,Ic])=>({id,Ic,g:byId(id)})).filter(x=>x.g);
+  const base="group flex flex-col items-center text-center gap-2 p-4 rounded-2xl bg-white border border-slate-200 hover:border-[#075B55] hover:shadow-md hover:-translate-y-0.5 transition-all";
+  return(
+  <section className="relative z-10 -mt-14 max-w-6xl mx-auto px-4" aria-label="Truy cập nhanh">
+    <div className="bg-white rounded-3xl border border-slate-200 shadow-lg p-4 sm:p-6">
+      <div className="flex items-end justify-between gap-3 mb-4 px-1">
+        <div><span className="text-xs font-bold uppercase tracking-wider text-[#EE763C]">Truy cập nhanh</span><h2 className="text-lg sm:text-xl font-semibold text-slate-900 mt-0.5">Bạn cần dùng tiện ích nào?</h2></div>
+      </div>
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+        {items.map(({id,Ic,g})=>(
+          <a key={id} href={'#guide-'+id} className={base}>
+            <span className="w-12 h-12 rounded-xl bg-[#E6F2F3] text-[#075B55] flex items-center justify-center group-hover:bg-[#075B55] group-hover:text-white transition-colors"><Ic size={22}/></span>
+            <span className="text-sm font-semibold text-slate-900">{SHORT[id]}</span>
+            <span className="text-xs text-slate-500 flex items-center gap-1"><Clock size={11}/> {g.time}</span>
+          </a>
+        ))}
+        <button onClick={onOthers} className={base}>
+          <span className="w-12 h-12 rounded-xl bg-[#FDEEE6] text-[#EE763C] flex items-center justify-center group-hover:bg-[#EE763C] group-hover:text-white transition-colors"><Compass size={22}/></span>
+          <span className="text-sm font-semibold text-slate-900">Tiện ích khác</span>
+          <span className="text-xs text-slate-500">Xem tất cả</span>
+        </button>
+      </div>
+    </div>
+  </section>);
+}
+
+function CampusShowcase({onCampus}){
+  return(
+  <section className="max-w-6xl mx-auto px-4 pt-20 sm:pt-24">
+    <div className="max-w-2xl">
+      <span className="text-xs font-bold uppercase tracking-wider text-[#EE763C]">Các cơ sở UEH</span>
+      <h2 className="text-2xl sm:text-4xl font-semibold text-slate-900 mt-2">Mỗi cơ sở một trải nghiệm riêng</h2>
+      <p className="text-slate-600 mt-3 leading-relaxed">Chọn cơ sở bạn học để xem ngay những hướng dẫn áp dụng tại đó.</p>
+    </div>
+    <div className="grid md:grid-cols-3 gap-6 mt-10">
+      {CAMPUSES.map(c=>{
+        const gs=GUIDES.filter(g=>g.campus.includes(c.k));
+        return(
+        <article key={c.k} className="group bg-white rounded-3xl border border-slate-200 overflow-hidden flex flex-col hover:shadow-lg hover:border-[#075B55] transition-all">
+          <div className="relative">
+            <Photo src={IMG.campus[c.k]} alt={c.name+' UEH'} className="aspect-[4/3]"/>
+            <span className="absolute top-3 left-3 num-display text-sm bg-[#F2C94C] text-[#102E50] rounded-lg px-3 py-1">{c.name}</span>
+          </div>
+          <div className="p-5 flex-1 flex flex-col">
+            <p className="text-xs font-semibold text-[#075B55]">{c.note}</p>
+            <p className="text-sm text-slate-600 mt-1.5 flex gap-1.5 items-start"><MapPin size={15} className="shrink-0 mt-0.5 text-[#EE763C]"/>{c.addr}</p>
+            <div className="mt-4 flex flex-wrap gap-1.5">
+              {gs.filter(g=>SHORT[g.id]).slice(0,5).map(g=><span key={g.id} className="text-xs font-medium text-[#075B55] bg-[#E6F2F3] rounded-full px-2.5 py-1">{SHORT[g.id]}</span>)}
+            </div>
+            <button onClick={()=>onCampus(c.k)} className="mt-5 pt-4 border-t border-slate-100 text-sm font-semibold text-[#075B55] flex items-center justify-between hover:text-[#054842]">
+              <span>Xem {gs.length} hướng dẫn tại {c.name}</span><ArrowRight size={16} className="group-hover:translate-x-1 transition-transform"/>
+            </button>
+          </div>
+        </article>);
+      })}
+    </div>
+  </section>);
+}
+
+function FeaturedGuides({onAll}){
+  const ids=['library','device','room'];
+  const fg=ids.map(id=>GUIDES.find(g=>g.id===id)).filter(Boolean);
+  const Meta=({g})=>(<div className="flex flex-wrap gap-1.5">
+    <span className="text-xs font-semibold text-[#075B55] bg-[#E6F2F3] rounded-full px-2.5 py-0.5">{CATS[g.cat]}</span>
+    {g.campus.map(c=><span key={c} className="text-xs font-medium text-slate-500 bg-slate-100 rounded-full px-2 py-0.5">CS {c}</span>)}
+  </div>);
+  const big=fg[0],rest=fg.slice(1);
+  return(
+  <section className="max-w-6xl mx-auto px-4 pt-20 sm:pt-24">
+    <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+      <div className="max-w-2xl">
+        <span className="text-xs font-bold uppercase tracking-wider text-[#EE763C]">Hướng dẫn nổi bật</span>
+        <h2 className="text-2xl sm:text-4xl font-semibold text-slate-900 mt-2">Những bài được tìm nhiều nhất</h2>
+      </div>
+      <button onClick={onAll} className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#075B55] hover:underline underline-offset-4 shrink-0">Xem tất cả hướng dẫn <ArrowRight size={16}/></button>
+    </div>
+    <div className="grid lg:grid-cols-12 gap-6 mt-10">
+      {big&&<a href={'#guide-'+big.id} className="group lg:col-span-7 bg-white rounded-3xl border border-slate-200 overflow-hidden flex flex-col hover:shadow-lg hover:border-[#075B55] transition-all">
+        <div className="overflow-hidden"><Photo src={(GUIDE_IMG[big.id]||{}).cover} alt={big.title} className="aspect-[16/10] group-hover:scale-105 transition-transform duration-500" fallback={<ArtTile id={big.id} cat={big.cat} className="w-full h-full" size={48}/>}/></div>
+        <div className="p-6">
+          <Meta g={big}/>
+          <h3 className="text-xl sm:text-2xl font-semibold text-slate-900 mt-3 group-hover:text-[#075B55] transition-colors">{big.title}</h3>
+          <p className="text-slate-600 mt-2 leading-relaxed">{big.desc}</p>
+          <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-[#075B55]">Xem chi tiết <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform"/></span>
+        </div>
+      </a>}
+      <div className="lg:col-span-5 flex flex-col gap-6">
+        {rest.map(g=>(
+          <a key={g.id} href={'#guide-'+g.id} className="group flex-1 bg-white rounded-3xl border border-slate-200 overflow-hidden grid sm:grid-cols-5 lg:grid-cols-1 xl:grid-cols-5 hover:shadow-lg hover:border-[#075B55] transition-all">
+            <div className="sm:col-span-2 lg:col-span-1 xl:col-span-2 overflow-hidden"><Photo src={(GUIDE_IMG[g.id]||{}).cover} alt={g.title} className="h-44 sm:h-full lg:h-44 xl:h-full group-hover:scale-105 transition-transform duration-500" fallback={<ArtTile id={g.id} cat={g.cat} className="w-full h-full"/>}/></div>
+            <div className="sm:col-span-3 lg:col-span-1 xl:col-span-3 p-5 flex flex-col">
+              <Meta g={g}/>
+              <h3 className="font-semibold text-slate-900 mt-2.5 leading-snug group-hover:text-[#075B55] transition-colors">{g.title}</h3>
+              <p className="text-sm text-slate-500 mt-1.5 line-clamp-2">{g.desc}</p>
+              <span className="mt-auto pt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-[#075B55]">Xem chi tiết <ArrowRight size={15} className="group-hover:translate-x-1 transition-transform"/></span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>);
+}
+
+function WhyPrep({onAll}){
+  const W=[
+    [Sparkles,'Trực quan, dễ hiểu','Mỗi quy trình được chia thành các bước ngắn kèm hình minh họa.'],
+    [Search,'Tra cứu nhanh chóng','Tìm theo từ khóa, chủ đề hoặc cơ sở chỉ với vài thao tác.'],
+    [Clock,'Tiết kiệm thời gian','Không cần đọc nội quy dài, bạn nắm cách dùng trong khoảng 2–4 phút.'],
+    [BookOpen,'Đồng hành việc học','Hỗ trợ bạn tự tin dùng thư viện, phòng học và tiện ích tại UEH.']
+  ];
+  return(
+  <section className="max-w-5xl mx-auto px-4 mt-14 sm:mt-16 mb-14 sm:mb-16" aria-label="Vì sao chọn UEH Prep">
+    <div className="relative overflow-hidden rounded-[1.5rem] sm:rounded-[1.75rem] text-white grid lg:grid-cols-12 gap-6 lg:gap-8 items-center p-5 sm:p-7 lg:p-8"
+      style={{background:'linear-gradient(135deg,#054842 0%,#075B55 38%,#0E8A78 72%,#3DB39A 100%)',boxShadow:'0 30px 60px -20px rgba(7,91,85,.50), 0 14px 28px -14px rgba(5,72,66,.40)'}}>
+      <span aria-hidden="true" className="pointer-events-none absolute -top-32 -right-24 w-80 h-80 rounded-full" style={{background:'radial-gradient(circle,rgba(242,201,76,.38),transparent 70%)'}}/>
+      <span aria-hidden="true" className="pointer-events-none absolute -bottom-32 -left-24 w-72 h-72 rounded-full" style={{background:'radial-gradient(circle,rgba(255,255,255,.14),transparent 70%)'}}/>
+      <div className="relative lg:col-span-5">
+        <span className="inline-block text-[11px] font-bold uppercase tracking-wider text-[#F2C94C] rounded-full px-3 py-1" style={{background:'rgba(242,201,76,.14)',border:'1px solid rgba(242,201,76,.40)'}}>Vì sao chọn UEH Prep</span>
+        <h2 className="text-xl sm:text-2xl lg:text-[1.75rem] font-semibold mt-3.5 text-white leading-tight">Một cẩm nang, mọi tiện ích <span className="text-[#F2C94C]">trong tầm tay</span></h2>
+        <p className="mt-3 text-[13px] text-white/80 leading-relaxed max-w-xs">Hướng dẫn ngắn gọn, dễ nhớ giúp bạn nhanh chóng làm quen với cơ sở vật chất tại UEH.</p>
+        {onAll&&<button onClick={onAll} className="mt-5 inline-flex items-center gap-1.5 rounded-full bg-[#F2C94C] text-[#102E50] text-xs font-semibold px-4 py-2 shadow-lg hover:-translate-y-0.5 hover:shadow-xl transition-all" style={{fontFamily:'var(--font-ui)'}}>Khám phá hướng dẫn <ArrowRight size={14}/></button>}
+      </div>
+      <div className="relative lg:col-span-7 grid sm:grid-cols-2 gap-3">
+        {W.map(([Ic,t,d],i)=>(
+          <div key={t} className="group relative rounded-2xl p-4 hover:-translate-y-1 transition-all duration-300" style={{background:'rgba(255,255,255,.10)',border:'1px solid rgba(255,255,255,.20)',backdropFilter:'blur(8px)',WebkitBackdropFilter:'blur(8px)'}}>
+            <span className="absolute top-3 right-4 num-display text-lg text-white/20 group-hover:text-[#F2C94C]/60 transition-colors">0{i+1}</span>
+            <span className="w-9 h-9 rounded-xl flex items-center justify-center text-[#102E50]" style={{background:'linear-gradient(135deg,#F7D96B,#F2B53C)',boxShadow:'0 10px 18px -8px rgba(242,181,60,.7)'}}><Ic size={18}/></span>
+            <h3 className="font-semibold text-white text-[15px] mt-3" style={{fontFamily:'var(--font-ui)'}}>{t}</h3>
+            <p className="text-xs text-white/80 mt-1 leading-relaxed">{d}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>);
+}
+
+function Home({openAll,openCampus,heroSearch}){
+  return(<main>
+    <Hero onExplore={()=>openAll(null)} onSearch={heroSearch}/>
+    <QuickAccess onOthers={()=>openAll('util')}/>
+    <CampusShowcase onCampus={openCampus}/>
+    <FeaturedGuides onAll={()=>openAll(null)}/>
+    <WhyPrep onAll={()=>openAll(null)}/>
+  </main>);
+}
+
+/* ================= APP ================= */
+function App(){
+ const parse=()=>{
+   const h=location.hash.slice(1);
+   if(h==='faq') return {page:'faq',open:null};
+   if(h==='guides') return {page:'directory',open:null};
+   if(h.startsWith('guide-')) return {page:'detail',open:h.slice(6)};
+   return {page:'home',open:null};
+ };
+ const [{page,open},setR]=useState(parse);
+ useEffect(()=>{const f=()=>setR(parse());addEventListener('hashchange',f);return()=>removeEventListener('hashchange',f)},[]);
+ const go=h=>{if(location.hash.slice(1)===h)setR(parse());else location.hash=h};
+
+ const [cat,setCat]=useState(null);
+ const [campus,setCampus]=useState('Tất cả cơ sở');
+ const [q,setQ]=useState('');
+ const [user,setUser]=useState(null);const [login,setLogin]=useState(false);const [lerr,setLerr]=useState('');
+ const [mssv,setMssv]=useState('');const [name,setName]=useState('');
+ const [busy,setBusy]=useState(false);
+
+ useEffect(()=>{window.scrollTo({top:0,left:0,behavior:'instant'})},[page,open]);
+ /* Trạng thái loading ngắn khi chuyển giữa các trang con (bỏ qua nếu người dùng tắt hiệu ứng) */
+ useEffect(()=>{
+   if(page==='home'||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){setBusy(false);return}
+   setBusy(true);const t=setTimeout(()=>setBusy(false),260);return()=>clearTimeout(t);
+ },[page,open]);
+
+ const list=useMemo(()=>GUIDES.filter(g=>(!cat||g.cat===cat)&&(campus==='Tất cả cơ sở'||g.campus.includes(campus.slice(-1)))&&matchQ(g,q)),[cat,campus,q]);
+
+ const handleNav=k=>{
+   if(k==='home'){setCat(null);setQ('');setCampus('Tất cả cơ sở');go('');return;}
+   if(k==='faq'){go('faq');return;}
+   setCat(k);
+   setQ('');
+   go('guides');
+ };
+ const openAllGuides=(selectedCat=null)=>{setCat(selectedCat);go('guides')};
+ const openCampus=c=>{setCat(null);setQ('');setCampus('Cơ sở '+c);go('guides')};
+ const heroSearch=s=>{setCat(null);setCampus('Tất cả cơ sở');setQ(s);go('guides')};
+ const closeLogin=()=>{setLogin(false);setMssv('');setName('');setLerr('')};
+ const submit=()=>{if(!/^\d{8,12}$/.test(mssv.trim())||!name.trim()){setLerr('Nhập MSSV gồm 8–12 chữ số và họ tên.');return}setUser({name:name.trim(),mssv:mssv.trim()});closeLogin()};
+ const g=GUIDES.find(x=>x.id===open);
+ const nav={home:()=>handleNav('home'),all:openAllGuides,faq:()=>handleNav('faq')};
+ /* Mục điều hướng đang active: cả trang Detail cũng sáng theo chủ đề của bài */
+ const curCat=page==='detail'&&g?g.cat:(page==='directory'?cat:null);
+ const isActive=k=>(k==='home'&&page==='home')||(k==='faq'&&page==='faq')||(curCat===k);
+
+ return(<div className="min-h-screen flex flex-col">
+ <header className="sticky top-0 z-40 bg-white border-b border-slate-200 text-slate-800 shadow-sm">
+  <div className="util-bar">
+    <div className="max-w-6xl mx-auto px-4 flex items-center justify-between gap-3" style={{minHeight:36}}>
+      <span>Đại học Kinh tế TP.HCM</span>
+      <div className="flex items-center gap-1 overflow-x-auto">
+        <button type="button" onClick={()=>handleNav('faq')}>Hỏi đáp</button>
+        <a href="tel:+842838295299">(028) 3829 5299</a>
+      </div>
+    </div>
+  </div>
+  <div className="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-4">
+   <button onClick={()=>handleNav('home')} className="hover:opacity-90 transition-opacity" aria-label="UEH Prep – Trang chủ"><Logo/></button>
+   <nav className="hidden md:flex items-center gap-1" aria-label="Điều hướng chính">
+     {NAV.map(([k,l])=>(<button key={k} onClick={()=>handleNav(k)} aria-current={isActive(k)?'page':undefined} className={'px-3.5 py-2 rounded-lg text-sm font-medium transition-colors '+(isActive(k)?'bg-[#E6F2F3] text-[#075B55] font-semibold':'text-slate-600 hover:text-[#075B55] hover:bg-slate-50')}>{l}</button>))}
+   </nav>
+   <div className="flex items-center gap-2.5">
+     {page!=='directory'&&(
+       <button onClick={()=>openAllGuides(null)} className="hidden sm:inline-flex items-center gap-1.5 text-sm font-semibold text-[#075B55] bg-[#E6F2F3]/80 hover:bg-[#E6F2F3] px-3.5 py-2 rounded-xl transition-colors">
+         <Compass size={16}/> Danh mục
+       </button>
+     )}
+     {user?(
+       <div className="flex items-center gap-2 text-sm font-semibold"><span className="w-8 h-8 rounded-full bg-[#075B55] text-white flex items-center justify-center text-xs font-bold">{user.name[0]}</span><span className="hidden sm:inline text-slate-700">{user.name}</span><button onClick={()=>setUser(null)} className="text-xs text-slate-600 hover:text-slate-900 underline ml-1 py-2 px-1">Thoát</button></div>
+     ):(
+       <button onClick={()=>setLogin(true)} className="inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 bg-[#075B55] text-white text-sm font-semibold rounded-xl px-4 py-2 hover:bg-[#054842] transition-colors"><LogIn size={15}/> Đăng nhập</button>
+     )}
+   </div>
+  </div>
+  <div className="md:hidden border-t border-slate-100 px-4 py-2 flex gap-1.5 overflow-x-auto bg-white">
+    {NAV.map(([k,l])=>(<button key={k} onClick={()=>handleNav(k)} aria-current={isActive(k)?'page':undefined} className={'whitespace-nowrap px-3.5 py-2 min-h-[36px] rounded-full text-xs font-semibold '+(isActive(k)?'bg-[#075B55] text-white':'bg-slate-100 text-slate-600')}>{l}</button>))}
+  </div>
+ </header>
+
+ <div className="flex-1">
+ {busy&&page!=='home'?<Skel kind={page==='detail'?'detail':'list'}/>:(
+  <div key={page+'|'+(open||'')} className="page-fade">
+   {page==='detail'&&g ? (
+     <Detail key={g.id} g={g} user={user} askLogin={()=>setLogin(true)} nav={nav} back={()=>openAllGuides(cat)}/>
+   ) : page==='detail' ? (
+     <main className="max-w-3xl mx-auto px-4 py-16"><EmptyState title="Không tìm thấy hướng dẫn này." onReset={()=>openAllGuides(null)} resetLabel="Về danh sách hướng dẫn"/></main>
+   ) : page==='directory' ? (
+     <Directory cat={cat} setCat={setCat} campus={campus} setCampus={setCampus} q={q} setQ={setQ} list={list} nav={nav}/>
+   ) : page==='faq' ? (
+     <FaqPage nav={nav} user={user}/>
+   ) : (
+     <Home openAll={openAllGuides} openCampus={openCampus} heroSearch={heroSearch}/>
+   )}
+  </div>
+ )}
+ </div>
+
+ <footer className="text-white mt-auto" style={{background:"#102E50"}}>
+   <div className="max-w-6xl mx-auto px-4 py-10 grid sm:grid-cols-3 gap-8 text-sm">
+     <div>
+       <Logo lazy/>
+       <p className="text-white/75 mt-3 leading-relaxed text-xs">
+         Cẩm nang hướng dẫn sử dụng cơ sở vật chất dành cho sinh viên UEH. Sản phẩm thuộc đồ án môn học Tư duy thiết kế.
+       </p>
+     </div>
+     <div className="space-y-2.5 text-white/90">
+       <h3 className="font-bold text-white text-xs uppercase tracking-wider mb-3" style={{color:'#fff',fontFamily:'var(--font-ui)'}}>Thông tin liên hệ</h3>
+       <p className="flex gap-2 items-start"><MapPin size={16} className="shrink-0 mt-0.5 text-[#EE763C]"/> 279 Nguyễn Tri Phương, Phường 5, Quận 10, TP.HCM (Cơ sở B)</p>
+       <p className="flex gap-2 items-center"><Phone size={16} className="shrink-0 text-[#EE763C]"/> (028) 3829 5299</p>
+       <p className="flex gap-2 items-center"><Mail size={16} className="shrink-0 text-[#EE763C]"/> hotro@uehprep.edu.vn</p>
+     </div>
+     <div>
+       <h3 className="font-bold text-white text-xs uppercase tracking-wider mb-3" style={{color:'#fff',fontFamily:'var(--font-ui)'}}>Điều hướng nhanh</h3>
+       <ul className="space-y-2 text-white/80">
+         <li><button onClick={()=>handleNav('home')} className="hover:text-white">Trang chủ</button></li>
+         <li><button onClick={()=>openAllGuides(null)} className="hover:text-white">Danh sách hướng dẫn (Cẩm nang)</button></li>
+         <li><button onClick={()=>handleNav('faq')} className="hover:text-white">Câu hỏi thường gặp</button></li>
+       </ul>
+     </div>
+   </div>
+ </footer>
+
+ {login&&<Modal title="Đăng nhập sinh viên UEH" onClose={closeLogin}><div className="space-y-3.5">
+  <label className="block text-sm font-semibold text-slate-700">Mã số sinh viên<input className={inp+' mt-1 font-normal'} value={mssv} onChange={e=>setMssv(e.target.value)} onKeyDown={e=>{if(e.key==='Enter')submit()}} inputMode="numeric" autoComplete="off" placeholder="Ví dụ: 31261023456"/></label>
+  <label className="block text-sm font-semibold text-slate-700">Họ và tên<input className={inp+' mt-1 font-normal'} value={name} onChange={e=>setName(e.target.value)} onKeyDown={e=>{if(e.key==='Enter')submit()}} autoComplete="name" placeholder="Lưu Gia Hân"/></label>
+  {lerr&&<p role="alert" className="text-xs text-red-600">{lerr}</p>}<Btn className="w-full" onClick={submit}>Đăng nhập</Btn>
+  <p className="text-xs text-slate-500 text-center">Giao diện mô phỏng phục vụ kiểm thử Prototype: chưa xác thực MSSV với hệ thống của trường.</p></div></Modal>}
+ </div>);}
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+</script>
+<script>
+/* Nếu các thư viện tải từ CDN (React, Lucide, Babel, Tailwind) bị lỗi/chặn mạng, hiện thông báo thay vì trang trắng */
+window.addEventListener("load",function(){setTimeout(function(){var r=document.getElementById("root");if(r&&!r.hasChildNodes()){r.innerHTML='<div style="max-width:32rem;margin:15vh auto;padding:0 1rem;font-family:system-ui,sans-serif;text-align:center;color:#102E50"><h1 style="font-size:1.5rem;margin:0 0 .75rem">Chưa tải được UEH Prep</h1><p style="line-height:1.6;margin:0 0 1rem">Trang cần kết nối Internet để tải các thành phần giao diện. Vui lòng kiểm tra mạng rồi tải lại trang.</p><button type="button" onclick="location.reload()" style="background:#075B55;color:#fff;border:0;border-radius:12px;padding:10px 20px;font-weight:600;cursor:pointer">Tải lại trang</button></div>';}},2500);});
+</script>
+</body>
+</html>
